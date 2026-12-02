@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
     env:
-      QA_MODE: preview
+      QA_MODE: live
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +33,19 @@ jobs:
           fi
           test -n "$(fc-list :lang=ja)"
           python .github/scripts/render_quality_guarantee.py
+      - name: Confirm deployment of approved source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET_SHA: 203770b7b78a9168862110cd2857fc6d05ed9f90
+        shell: bash
+        run: |
+          for attempt in $(seq 1 24); do
+            data=$(gh api "/repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$TARGET_SHA&per_page=30" --jq '.workflow_runs[] | [.id,.name,.head_sha,.status,(.conclusion // "")] | @tsv')
+            echo "PAGES_STATUS $data"
+            if echo "$data" | grep -F 'Deploy to GitHub Pages' | grep -q 'completed.*success'; then exit 0; fi
+            sleep 5
+          done
+          exit 1
       - name: Check business LP price, photo, CTA and GA events
         shell: bash
         run: |
@@ -117,6 +130,13 @@ jobs:
                 const label=await section.locator('.biz-condenser-location-label').evaluate(e=>({overflow:e.scrollWidth-e.clientWidth,fontsize:parseFloat(getComputedStyle(e).fontSize)}));
                 assert(label.overflow<=1&&label.fontsize>=10,'location label unreadable');
                 extra.pricing=await section.locator('.biz-condenser-pricing dl>div').allTextContents();assert.equal(extra.pricing.length,5);assert(extra.pricing[0].includes('標準洗浄')&&extra.pricing[0].includes('22,000円'));assert(extra.pricing[1].includes('2基目以降')&&extra.pricing[1].includes('19,800円'));assert(extra.pricing[2].includes('同時施工')&&extra.pricing[2].includes('19,800円'));assert(extra.pricing[3].includes('定期洗浄')&&extra.pricing[3].includes('22,000円'));assert(extra.pricing[4].includes('個別見積り'));
+                await section.locator('.biz-condenser-location').evaluate(e=>window.scrollTo({top:e.getBoundingClientRect().top+scrollY-110,behavior:'instant'}));
+                await p.screenshot({path:'/tmp/condenser-qa/after-'+width+'-location-viewport.png',animations:'disabled'});
+                for(let i=0;i<2;i++){
+                  const f=section.locator('.biz-condenser-pair figure').nth(i);
+                  await f.evaluate(e=>window.scrollTo({top:e.getBoundingClientRect().top+scrollY-105,behavior:'instant'}));
+                  await p.screenshot({path:'/tmp/condenser-qa/after-'+width+'-compare-'+i+'.png',animations:'disabled'});
+                }
                 await section.locator('.biz-condenser-proof').screenshot({path:'/tmp/condenser-qa/after-'+width+'-photos.png',animations:'disabled'});
                 await section.locator('.biz-condenser-pricing').screenshot({path:'/tmp/condenser-qa/after-'+width+'-prices.png',animations:'disabled'});
                 await section.screenshot({path:'/tmp/condenser-qa/after-'+width+'-section.png',animations:'disabled'});
