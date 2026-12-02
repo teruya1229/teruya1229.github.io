@@ -1,0 +1,172 @@
+name: Business customer benefit copy QA
+on:
+  pull_request:
+    branches: [lp/business-customer-benefit-copy-20261202]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      QA_MODE: preview
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reuse baseline and Chromium
+        shell: bash
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/lp-before" 203770b7b78a9168862110cd2857fc6d05ed9f90
+          echo "BASE_DIR=$RUNNER_TEMP/lp-before" >> "$GITHUB_ENV"
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2
+          if ! fc-list :lang=ja | grep -q .; then
+            sudo apt-get install -y -qq fonts-noto-cjk > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk > /dev/null; }
+            fc-cache -f
+          fi
+          test -n "$(fc-list :lang=ja)"
+          python .github/scripts/render_quality_guarantee.py
+      - name: Check business LP price, photo, CTA and GA events
+        shell: bash
+        run: |
+          mkdir -p /tmp/condenser-qa
+          node <<'JS'
+          const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict'),crypto=require('crypto');
+          const root='https://teruya1229.github.io/',url=root+'business-cleaning/',file='business-cleaning/index.html',before=process.env.BASE_DIR,after=process.cwd(),mode=process.env.QA_MODE;
+          const norm=s=>s.replace(/\r\n/g,'\n').trim(),tags=(s,re)=>[...s.matchAll(re)].map(x=>x[0]).sort(),orig=fs.readFileSync(path.join(before,file),'utf8'),newHtml=fs.readFileSync(path.join(after,file),'utf8');
+          const subset=(a,b,label)=>{const rem=b.slice();for(const x of a){const n=rem.indexOf(x);assert(n>=0,label+' missing '+x.slice(0,120));rem.splice(n,1)}return rem};
+          for(const re of [/<!-- BCQ:(?:CSS|HERO|DETAIL):BEGIN -->[\s\S]*?<!-- BCQ:(?:CSS|HERO|DETAIL):END -->/g,/<iframe\b[\s\S]*?<\/iframe>/gi,/<form\b[\s\S]*?<\/form>/gi])assert.deepEqual(tags(orig,re),tags(newHtml,re),'protected '+re);
+          const omitProof=s=>s.replace(/<div class="biz-condenser-proof">[\s\S]*?(?=<div class="biz-condenser-columns">)/,'');
+          assert.deepEqual([...tags(orig,/[0-9][0-9,]*\s*円/g),'22,000円'].sort(),tags(newHtml,/[0-9][0-9,]*\s*円/g),'unexpected price difference');
+          for(const re of [/<a\b[^>]*href="[^"]+"[^>]*>/g,/<img\b[^>]*>/g])assert.deepEqual(tags(omitProof(orig),re),tags(omitProof(newHtml),re),'outside photo proof changed');
+          assert.deepEqual(tags(orig,/<script\b(?![^>]*type="application\/ld\+json")[^>]*>[\s\S]*?<\/script>/g),tags(newHtml,/<script\b(?![^>]*type="application\/ld\+json")[^>]*>[\s\S]*?<\/script>/g),'tracking or scripts changed');
+          assert(!/コンデンサー分解洗浄|標準分解洗浄|凝縮器）を分解洗浄|機種に応じた分解・専用洗剤/.test(newHtml),'incorrect service wording');
+          assert(newHtml.includes('コンデンサー（凝縮器）を機器に取り付けたまま洗浄します。'));
+          assert(newHtml.includes('天井カセット・天井吊下型エアコンの内部まで分解洗浄'));
+          for(const re of [/<a\b[^>]*>[\s\S]*?<\/a>/gi,/<img\b[^>]*>/gi,/<script\b[^>]*>[\s\S]*?<\/script>/gi,/<style\b[^>]*>[\s\S]*?<\/style>/gi,/<details\b[\s\S]*?<\/details>/gi,/<blockquote\b[\s\S]*?<\/blockquote>/gi,/<div class="biz-condenser-pricing">[\s\S]*?<\/dl>/g])assert.deepEqual(tags(orig,re),tags(newHtml,re),'protected content '+re);
+          assert(newHtml.includes('税込／標準洗浄1基'));
+          const copyHeads={'#services':'お客様に「エアコンが臭い」と言われる前に。','#cases':'見積りを比べるなら、金額と一緒に「どこまで洗うか」を。','#floor':'床の黒ずみで、お店まで古く見えてしまう。','#condenser':'冷蔵庫が壊れると、修理代だけでは済みません。'};
+          const srcHashes={'location.webp':'2c8793f55b90d1cebd091f3dcc668321eed61180','comparison-before.webp':'253383c5f47deb81bb067f8f95ca94b42938805a','comparison-after.webp':'daee60064ea56a2b60f114f15789414b62ed05be'};
+          const gitHash=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
+          for(const [name,sha] of Object.entries(srcHashes))assert.equal(gitHash(fs.readFileSync(path.join(after,'business-cleaning/condenser',name))),sha);
+          const eventsSel='a[href^="https://lin.ee/"],a[href^="tel:"]',rows=[];
+          async function inspect(browser,width,original){
+            const dir=original?before:after,live=!original&&mode==='live',errors=[],bad=[],height=width===1440?900:width===390?844:568;
+            const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
+            try{
+              await ctx.route('**/*',async r=>{
+                const u=new URL(r.request().url());
+                if(['data:','blob:'].includes(u.protocol))return r.continue();
+                if(u.origin!==root.slice(0,-1)||r.request().method()!=='GET')return r.abort('blockedbyclient');
+                if(live)return r.continue();
+                let fp=path.resolve(dir,'.'+decodeURIComponent(u.pathname));
+                if(fp!==dir&&!fp.startsWith(dir+path.sep))return r.abort();
+                try{if(fs.statSync(fp).isDirectory())fp=path.join(fp,'index.html');return r.fulfill({path:fp})}catch{return r.fulfill({status:404,body:'missing'})}
+              });
+              await ctx.addInitScript(()=>{window.__qaPerf={lcp:null,cls:0};try{new PerformanceObserver(l=>{const es=l.getEntries();if(es.length)window.__qaPerf.lcp=es[es.length-1].startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__qaPerf.cls+=e.value}).observe({type:'layout-shift',buffered:true})}catch{}});
+              const p=await ctx.newPage();p.setDefaultTimeout(12000);
+              p.on('pageerror',e=>errors.push(e.message));
+              p.on('response',r=>{if(r.url().startsWith(root)&&r.status()>=400)bad.push(r.status()+' '+r.url())});
+              let res,exact=false;
+              for(let t=0;t<(live?8:1);t++){res=await p.goto(url,{waitUntil:'load',timeout:35000});exact=norm(await res.text())===norm(fs.readFileSync(path.join(dir,file),'utf8'));if(res.status()===200&&exact)break;await p.waitForTimeout(1500)}
+              assert.equal(res.status(),200);assert(exact,'public/local source mismatch');await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(350);
+              const perf=await p.evaluate(()=>({lcp:window.__qaPerf.lcp,cls:window.__qaPerf.cls,fcp:performance.getEntriesByName('first-contentful-paint')[0]?.startTime??null}));
+              await p.locator('img').evaluateAll(es=>es.forEach(i=>i.loading='eager'));
+              await p.evaluate(async()=>{await Promise.all([...document.images].filter(i=>new URL(i.currentSrc||i.src,location.href).origin===location.origin).map(i=>i.decode().catch(()=>{})));await document.fonts.ready});
+              const out=await p.evaluate(()=>{
+                const h=document.querySelector('h1'),hero=h.closest('section')||h.closest('main')||document.body,a=[...hero.querySelectorAll('a[href*="lin.ee"]')].find(e=>e.getBoundingClientRect().width>0&&getComputedStyle(e).position!=='fixed'),q=document.querySelector('.bcq-brief');
+                if(!a||!q)throw Error('missing original hero CTA or guarantee');
+                const r=a.getBoundingClientRect(),g=q.getBoundingClientRect(),imgs=[...document.images].filter(i=>new URL(i.currentSrc||i.src,location.href).origin===location.origin).map(i=>({src:i.getAttribute('src'),w:i.naturalWidth,h:i.naturalHeight,ok:i.complete&&i.naturalWidth>0}));
+                return{head:h.innerText,ctaY:Math.round(r.top+scrollY),ctaHref:a.getAttribute('href'),ctaText:a.innerText.trim(),guaranteeY:Math.round(g.top+scrollY),overflow:document.documentElement.scrollWidth-innerWidth,images:imgs,faq:document.querySelectorAll('details summary').length,reels:document.querySelectorAll('[data-reel-id]').length,ctas:[...document.querySelectorAll('a[href^="https://lin.ee/"],a[href^="tel:"]')].map(a=>({href:a.getAttribute('href'),text:a.innerText.trim(),service:a.dataset.serviceInterest||'',visible:!!(a.getBoundingClientRect().width&&a.getBoundingClientRect().height)&&getComputedStyle(a).visibility!=='hidden'}))};
+              });
+              await p.screenshot({path:'/tmp/condenser-qa/'+(original?'before':'after')+'-'+width+'-hero.png',animations:'disabled'});
+              const ctaTests=[];
+              await p.evaluate(()=>document.addEventListener('click',e=>{if(e.target.closest('a[href^="https://lin.ee/"],a[href^="tel:"]'))e.preventDefault()},true));
+              const all=p.locator(eventsSel);
+              for(let i=0;i<await all.count();i++){
+                const a=all.nth(i);if(!await a.isVisible())continue;
+                const service=await a.getAttribute('data-service-interest')||'',href=await a.getAttribute('href');
+                const start=await p.evaluate(()=>window.dataLayer?.length||0);
+                await a.click({timeout:12000});
+                const hits=await p.evaluate(start=>[...(window.dataLayer||[])].slice(start).map(a=>Array.from(a)).filter(a=>a[0]==='event'&&['business_contact_click','cta_click','business_condenser_contact_click'].includes(a[1])).map(a=>({name:a[1],data:a[2]})),start);
+                const names=hits.map(x=>x.name).sort();
+                assert.deepEqual(names,service==='condenser'?['business_condenser_contact_click','business_contact_click','cta_click'].sort():['business_contact_click','cta_click'].sort(),'event counts '+href+' '+JSON.stringify(names));
+                for(const e of hits){assert.equal(e.data.cta_type,href.startsWith('tel:')?'tel':'line');assert.equal(e.data.page_slug,'/business-cleaning/');if(service==='condenser'){assert.equal(e.data.cta_location,'mid');if(e.name==='business_condenser_contact_click')assert.equal(e.data.service_interest,'condenser')}}
+                ctaTests.push({href,service,names,hits:hits.map(e=>({name:e.name,type:e.data.cta_type,location:e.data.cta_location,slug:e.data.page_slug,label:e.data.cta_label||null}))});
+              }
+              const extra={faqTest:0,photos:[],pricing:[],newCtaCount:0,photoLinks:0,jump:false};
+              if(!original){
+                extra.copy=[];
+                for(const [id,expected] of Object.entries(copyHeads)){
+                  const s=p.locator(id),h=s.locator('h2').first();
+                  const text=(await h.innerText()).replace(/\s+/g,'');
+                  assert.equal(text,expected.replace(/\s+/g,''));
+                  const geo=await h.evaluate(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);return {x:r.x,w:r.width,h:r.height,overflow:e.scrollWidth-e.clientWidth,fontsize:parseFloat(cs.fontSize),lineHeight:parseFloat(cs.lineHeight)}});
+                  assert(geo.overflow<=1&&geo.x>=-1&&geo.x+geo.w<=width+1&&geo.fontsize>=17,'heading geometry '+JSON.stringify(geo));
+                  await h.evaluate(e=>window.scrollTo({top:Math.max(0,e.getBoundingClientRect().top+scrollY-95),behavior:'instant'}));
+                  await p.screenshot({path:'/tmp/condenser-qa/after-'+width+'-copy-'+id.slice(1)+'.png',animations:'disabled'});
+                  extra.copy.push({id,text,geo});
+                }
+                const section=p.locator('#condenser');assert.equal(await section.count(),1);
+                const jump=p.locator('.biz-condenser-hero a');await jump.click();await p.waitForURL('**/#condenser');extra.jump=true;
+                assert.equal(await section.locator('.biz-condenser-proof img').count(),3);
+                extra.photos=await section.locator('.biz-condenser-proof img').evaluateAll(es=>es.map(e=>({src:e.getAttribute('src'),w:e.naturalWidth,h:e.naturalHeight,fit:getComputedStyle(e).objectFit,displayWidth:e.getBoundingClientRect().width,displayHeight:e.getBoundingClientRect().height})));
+                for(const g of extra.photos){assert(g.w>0&&g.h>0&&g.fit==='contain'&&g.displayWidth>=100&&g.displayHeight>=70,'photo geometry '+JSON.stringify(g));const name=g.src.split('/').pop();if(live){const a=await p.request.get(new URL(g.src,url).href).catch(()=>null);assert(a&&a.ok(),'public image request failed');assert.equal(gitHash(await a.body()),srcHashes[name],'public photo bytes')} }
+                assert.equal(await section.locator('.biz-condenser-location-label').innerText(),'この部分がコンデンサーです');
+                assert.equal(await section.locator('.biz-condenser-location-bottom').innerText(),'ここを洗浄します');
+                const [wide,pre,post]=extra.photos;
+                assert.equal(wide.w/wide.h,16/9);
+                assert.equal(pre.w/pre.h,7/4);assert.equal(post.w/post.h,7/4);
+                assert(Math.abs(pre.displayWidth-post.displayWidth)<1&&Math.abs(pre.displayHeight-post.displayHeight)<1,'different comparison sizes');
+                assert(pre.displayWidth>=Math.min(width-60,440),'comparison photo too small');
+                const boxes=await section.locator('.biz-condenser-pair figure').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
+                assert(width===1440?Math.abs(boxes[0].y-boxes[1].y)<1:boxes[1].y>boxes[0].y+boxes[0].h-1,'comparison layout');
+                const label=await section.locator('.biz-condenser-location-label').evaluate(e=>({overflow:e.scrollWidth-e.clientWidth,fontsize:parseFloat(getComputedStyle(e).fontSize)}));
+                assert(label.overflow<=1&&label.fontsize>=10,'location label unreadable');
+                extra.pricing=await section.locator('.biz-condenser-pricing dl>div').allTextContents();assert.equal(extra.pricing.length,5);assert(extra.pricing[0].includes('標準洗浄')&&extra.pricing[0].includes('22,000円'));assert(extra.pricing[1].includes('2基目以降')&&extra.pricing[1].includes('19,800円'));assert(extra.pricing[2].includes('同時施工')&&extra.pricing[2].includes('19,800円'));assert(extra.pricing[3].includes('定期洗浄')&&extra.pricing[3].includes('22,000円'));assert(extra.pricing[4].includes('個別見積り'));
+                await section.locator('.biz-condenser-location').evaluate(e=>window.scrollTo({top:e.getBoundingClientRect().top+scrollY-110,behavior:'instant'}));
+                await p.screenshot({path:'/tmp/condenser-qa/after-'+width+'-location-viewport.png',animations:'disabled'});
+                for(let i=0;i<2;i++){
+                  const f=section.locator('.biz-condenser-pair figure').nth(i);
+                  await f.evaluate(e=>window.scrollTo({top:e.getBoundingClientRect().top+scrollY-105,behavior:'instant'}));
+                  await p.screenshot({path:'/tmp/condenser-qa/after-'+width+'-compare-'+i+'.png',animations:'disabled'});
+                }
+                await section.locator('.biz-condenser-proof').screenshot({path:'/tmp/condenser-qa/after-'+width+'-photos.png',animations:'disabled'});
+                await section.locator('.biz-condenser-pricing').screenshot({path:'/tmp/condenser-qa/after-'+width+'-prices.png',animations:'disabled'});
+                await section.screenshot({path:'/tmp/condenser-qa/after-'+width+'-section.png',animations:'disabled'});
+                const details=p.locator('details').filter({has:p.locator('summary')});
+                for(let i=0;i<await details.count();i++){const d=details.nth(i),s=d.locator('summary');if(!await s.isVisible())continue;const was=await d.evaluate(e=>e.open);await s.click({timeout:8000});assert.notEqual(await d.evaluate(e=>e.open),was);await s.click({timeout:8000});assert.equal(await d.evaluate(e=>e.open),was);extra.faqTest++}
+                extra.newCtaCount=ctaTests.filter(x=>x.service==='condenser').length;assert.equal(extra.newCtaCount,1);
+                if(width===390){const links=section.locator('a.biz-condenser-photo');for(let i=0;i<await links.count();i++){const a=links.nth(i),href=new URL(await a.getAttribute('href'),url).href;const [popup]=await Promise.all([p.waitForEvent('popup'),a.click()]);await popup.waitForLoadState('load');assert.equal(popup.url(),href);assert(await popup.locator('img').evaluate(e=>e.complete&&e.naturalWidth>0));await popup.close();extra.photoLinks++}}
+              }
+              return {...out,...extra,perf,exact,errors,bad,ctaTests};
+            }finally{await ctx.close()}
+          }
+          async function run(browser,width){
+            const row={width,mode};
+            try{
+              const a=await inspect(browser,width,true),b=await inspect(browser,width,false);row.before=a;row.after=b;
+              assert.equal(b.head,a.head,'existing hero changed');assert.equal(b.ctaHref,a.ctaHref);assert.equal(b.ctaText,a.ctaText);assert(b.ctaY<=a.ctaY+4,'old CTA moved down');
+              assert.deepEqual(b.ctas,a.ctas,'CTA regression');
+              assert.deepEqual(b.ctaTests,a.ctaTests,'CTA event regression');
+              assert.deepEqual(b.images,a.images,'image regression');assert(b.images.every(x=>x.ok),'broken image');
+              assert.equal(b.faq,a.faq);assert.equal(b.faqTest,b.faq);assert.equal(b.reels,a.reels);assert(b.overflow<=1,'horizontal overflow '+b.overflow);assert(!b.errors.length,JSON.stringify(b.errors));assert(!b.bad.length,JSON.stringify(b.bad));row.pass=true;
+            }catch(e){row.pass=false;row.error=e.stack||e.message}
+            rows.push(row);const {before:a,after:b}=row;
+            console.log('CONDENSER_CASE '+JSON.stringify({width,mode,pass:row.pass,oldCTA:a?.ctaY,newCTA:b?.ctaY,copy:b?.copy,photos:b?.photos,pricing:b?.pricing,faq:b?.faq,faqTest:b?.faqTest,oldCTAs:a?.ctaTests?.length,newCTAs:b?.ctaTests?.length,serviceEvent:b?.ctaTests?.find(x=>x.service==='condenser'),photoLinks:b?.photoLinks,overflow:b?.overflow,images:b?.images?.length,oldPerf:a?.perf,newPerf:b?.perf,errors:b?.errors,bad:b?.bad,error:row.error}));
+          }
+          (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});try{for(const w of [1440,390,320])await run(browser,w)}finally{await browser.close()}fs.writeFileSync('/tmp/condenser-qa/report.json',JSON.stringify(rows,null,2));console.log('CONDENSER_SUMMARY '+JSON.stringify({mode,pass:rows.filter(r=>r.pass).length,total:rows.length,photoLinks:rows.reduce((n,r)=>n+(r.after?.photoLinks||0),0),faq:rows.reduce((n,r)=>n+(r.after?.faqTest||0),0),oldCTAEvents:rows.reduce((n,r)=>n+(r.before?.ctaTests?.length||0),0),newCTAEvents:rows.reduce((n,r)=>n+(r.after?.newCtaCount||0),0),failures:rows.filter(r=>!r.pass).map(r=>[r.width,r.error])}));if(rows.some(r=>!r.pass))process.exitCode=1})().catch(e=>{console.error(e);process.exit(1)})
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: business-condenser-qa
+          path: /tmp/condenser-qa/
+          retention-days: 7
