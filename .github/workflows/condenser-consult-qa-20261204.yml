@@ -44,7 +44,7 @@ jobs:
               if(!f.startsWith(dir+path.sep))return r.abort();
               try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');return r.fulfill({path:f})}catch{return r.fulfill({status:404,body:'missing'})}
             });
-            await page.addInitScript(()=>{window.__events=[];Object.defineProperty(window,'gtag',{configurable:true,get:()=> (...a)=>window.__events.push(a),set:()=>{}})});
+
             page.on('pageerror',e=>errors.push(e.message));
             page.on('response',r=>{if(r.url().startsWith(root)&&r.status()>=400)bad.push(r.url())});
             try{
@@ -65,9 +65,9 @@ jobs:
                 assert(out.photos.every(i=>i.ok),'condenser photo');
                 const summaries=page.locator('details summary');
                 for(let i=0;i<await summaries.count();i++){let s=summaries.nth(i);if(!await s.isVisible())continue;let d=s.locator('..'),was=await d.evaluate(e=>e.open);await s.click();assert.notEqual(await d.evaluate(e=>e.open),was);await s.click();assert.equal(await d.evaluate(e=>e.open),was);count++;}
-                await page.evaluate(()=>{window.__events=[];document.addEventListener('click',e=>{if(e.target.closest('[data-service-interest="condenser"]'))e.preventDefault()},true)});
+                await page.evaluate(()=>{window.dataLayer.length=0;document.addEventListener('click',e=>{if(e.target.closest('[data-service-interest="condenser"]'))e.preventDefault()},true)});
                 const cta=page.locator('#condenser [data-service-interest="condenser"]');await cta.click();
-                const ev=await page.evaluate(()=>window.__events.filter(a=>a[0]==='event').map(a=>a[1]));
+                const ev=await page.evaluate(()=>window.dataLayer.map(a=>Array.from(a)).filter(a=>a[0]==='event').map(a=>a[1]));
                 for(const n of ['business_contact_click','business_condenser_contact_click','cta_click'])assert.equal(ev.filter(v=>v===n).length,1,n+' event');
                 out.events=ev;
                 await page.locator('#condenser').screenshot({path:'/tmp/bc-qa/condenser-'+width+'.png',animations:'disabled'});
