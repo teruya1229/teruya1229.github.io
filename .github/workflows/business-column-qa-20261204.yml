@@ -1,0 +1,111 @@
+name: Business columns isolated and public QA
+on:
+  push:
+    branches: [qa/business-columns-20261204]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      QA_MODE: isolated
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Setup browser
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2
+          if ! fc-list :lang=ja | grep -q .; then sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; fi
+          mkdir -p /tmp/bcol-qa
+      - name: QA content and navigation
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),assert=require('assert/strict');
+          const origin='https://teruya1229.github.io',root='/business-cleaning/',dir=process.cwd(),live=process.env.QA_MODE==='live';
+          const slugs=['refrigerator-not-cooling','aircon-water-leak','floor-black-stains','aircon-cleaning-frequency','cleaning-quote-comparison','combined-maintenance'];
+          const urls=[root,root+'column/',...slugs.map(s=>root+'column/'+s+'/')];
+          const expected=urls.map(u=>path.join(dir,u,'index.html'));
+          const norm=s=>s.replace(/\r\n/g,'\n').trim();
+          const old=fs.readFileSync('business-cleaning/index.html','utf8');
+          for(const file of ['sitemap.xml','sitemap-main.xml']){const s=fs.readFileSync(file,'utf8');for(const u of urls)assert.equal(s.split('<loc>'+origin+u+'</loc>').length,2,'sitemap '+file+' '+u)}
+          const rows=[];
+          async function check(browser,u,width){
+            const ctx=await browser.newContext({viewport:{width,height:width===1440?900:width===390?844:568},deviceScaleFactor:1,reducedMotion:'reduce'});
+            const page=await ctx.newPage(),errors=[],bad=[];
+            await ctx.route('**/*',async r=>{const x=new URL(r.request().url());if(['data:','blob:'].includes(x.protocol))return r.continue();if(x.origin!==origin||r.request().method()!=='GET')return r.abort('blockedbyclient');if(live)return r.continue();let f=path.resolve(dir,'.'+decodeURIComponent(x.pathname));if(!f.startsWith(dir+path.sep))return r.abort();try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');return r.fulfill({path:f})}catch{return r.fulfill({status:404,body:'missing'})}});
+            page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400)bad.push(r.status()+' '+r.url())});
+            const name=(u===root?'lp':u===root+'column/'?'index':u.split('/').filter(Boolean).pop());
+            try{
+              let res=await page.goto(origin+u,{waitUntil:'domcontentloaded',timeout:30000});
+              assert.equal(res.status(),200);assert.equal(norm(await res.text()),norm(fs.readFileSync(path.join(dir,u,'index.html'),'utf8')),'HTML mismatch '+u);
+              await page.locator('img').evaluateAll(es=>es.forEach(i=>i.loading='eager'));
+              await page.evaluate(async()=>{await Promise.all([...document.images].filter(i=>new URL(i.currentSrc||i.src,location.href).origin===location.origin).map(i=>i.decode().catch(()=>{})));await document.fonts.ready});
+              let data=await page.evaluate(()=>{
+                const imgs=[...document.images].filter(i=>new URL(i.currentSrc||i.src,location.href).origin===location.origin).map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0}));
+                const geo=e=>{const r=e.getBoundingClientRect();return {x:r.x,w:r.width,h:r.height,y:r.top+scrollY,overflow:e.scrollWidth-e.clientWidth}};
+                const links=[...document.querySelectorAll('a[href]')].map(e=>e.getAttribute('href'));
+                const schema=[...document.querySelectorAll('script[type="application/ld+json"]')].map(e=>JSON.parse(e.textContent));
+                return {overflow:document.documentElement.scrollWidth-innerWidth,h1:document.querySelectorAll('h1').length,heading:document.querySelector('h1')?.textContent,canonical:document.querySelector('link[rel="canonical"]')?.href,imgs,links,schema,hero:document.querySelector('[data-cta-location="hero"]')?geo(document.querySelector('[data-cta-location="hero"]')):null,cards:document.querySelectorAll('.bcol-card').length,sections:document.querySelectorAll('.bcol-article section').length,ctas:[...document.querySelectorAll('.bcol-btn')].map(geo)};
+              });
+              assert(data.overflow<=1,'horizontal overflow');assert.equal(data.h1,1);assert.equal(data.canonical,origin+u);assert(data.imgs.every(i=>i.ok),'broken image '+JSON.stringify(data.imgs.filter(i=>!i.ok)));
+              for(const x of data.ctas)assert(x.x>=-1&&x.x+x.w<=width+1&&x.overflow<=1,'CTA overflow '+JSON.stringify(x));
+              if(u===root||u===root+'column/')assert.equal(data.cards,6);
+              if(u!==root&&u!==root+'column/'){assert(data.sections>=5);assert(data.schema.some(x=>x['@type']==='BlogPosting'));assert(data.links.filter(h=>h.startsWith(root+'column/')&&h!==u).length>=6);}
+              for(const h of data.links){if(!h.startsWith(root))continue;const target=new URL(h,origin);assert(urls.includes(target.pathname),'invalid business path '+h);if(target.hash){const s=fs.readFileSync(path.join(dir,target.pathname,'index.html'),'utf8');assert(s.includes('id="'+target.hash.slice(1)+'"'),'broken anchor '+h)}}
+              if(u===root){
+                assert.equal(Math.round(data.hero.y),{1440:634,390:394,320:470}[width],'hero position');
+                await page.evaluate(()=>{window.dataLayer.length=0;document.addEventListener('click',e=>{if(e.target.closest('[data-service-interest="condenser"]'))e.preventDefault()},true)});
+                await page.locator('#condenser [data-service-interest="condenser"]').click();
+                const ev=await page.evaluate(()=>window.dataLayer.map(x=>Array.from(x)).filter(a=>a[0]==='event').map(a=>a[1]));
+                for(const n of ['business_contact_click','business_condenser_contact_click','cta_click'])assert.equal(ev.filter(v=>v===n).length,1,n);
+                data.events=ev;
+                await page.locator('#column').screenshot({path:'/tmp/bcol-qa/lp-column-'+width+'.jpg',type:'jpeg',quality:75,animations:'disabled'});
+                await page.locator('#condenser').screenshot({path:'/tmp/bcol-qa/lp-condenser-'+width+'.jpg',type:'jpeg',quality:75,animations:'disabled'});
+              }
+              await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:'/tmp/bcol-qa/'+name+'-'+width+'.jpg',type:'jpeg',quality:75,animations:'disabled'});
+              if(u!==root){const link=page.locator('a.bcol-btn').first();assert(await link.isVisible());await link.click();await page.waitForURL(v=>v.origin===origin&&v.pathname===root);assert(await page.locator('#'+new URL(page.url()).hash.slice(1)).count()===1,'destination');}
+              else {await page.locator('#column .bcol-card a').first().click();await page.waitForURL(origin+urls[2]);assert(await page.locator('h1').count()===1);}
+              assert.equal(errors.length,0,JSON.stringify(errors));assert.equal(bad.length,0,JSON.stringify(bad));rows.push({name,width,images:data.imgs.length,cards:data.cards,events:data.events,overflow:data.overflow,pass:true});console.log('COL_QA '+JSON.stringify(rows.at(-1)));
+            }catch(e){rows.push({name,width,pass:false,error:e.message});console.log('COL_QA '+JSON.stringify(rows.at(-1)))}finally{await ctx.close()}
+          }
+          (async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});const tasks=urls.flatMap(u=>[1440,390,320].map(w=>[u,w]));let i=0;try{await Promise.all(Array.from({length:3},async()=>{while(i<tasks.length){const [u,w]=tasks[i++];await check(b,u,w)}}))}finally{await b.close()}fs.writeFileSync('/tmp/bcol-qa/report.json',JSON.stringify(rows,null,2));console.log('COL_SUMMARY '+JSON.stringify({mode:process.env.QA_MODE,passed:rows.filter(r=>r.pass).length,total:rows.length,images:rows.reduce((n,r)=>n+(r.images||0),0),failed:rows.filter(r=>!r.pass)}));if(rows.some(r=>!r.pass))process.exitCode=1})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - name: Build visual review previews
+        if: always()
+        run: |
+          python - <<'PY'
+          from PIL import Image, ImageOps, ImageDraw
+          import glob,os,base64
+          for width in [1440,390,320]:
+              files=sorted(glob.glob('/tmp/bcol-qa/*-'+str(width)+'.jpg'))
+              if not files: continue
+              thumbs=[]
+              for p in files:
+                  im=Image.open(p).convert('RGB')
+                  im.thumbnail((390,1000))
+                  thumbs.append((p,im))
+              cols=3
+              boxw=410; boxh=max(i.height for _,i in thumbs)+32
+              canvas=Image.new('RGB',(cols*boxw,((len(thumbs)+cols-1)//cols)*boxh),'white')
+              d=ImageDraw.Draw(canvas)
+              for k,(p,im) in enumerate(thumbs):
+                  x=(k%cols)*boxw;y=(k//cols)*boxh
+                  d.text((x+5,y+3),os.path.basename(p),fill='black')
+                  canvas.paste(im,(x+5,y+23))
+              out='/tmp/bcol-qa/review-'+str(width)+'.jpg'
+              canvas.save(out,quality=65)
+              b=base64.b64encode(open(out,'rb').read()).decode()
+              for n in range(0,len(b),16000):print('B64_'+str(width)+' '+b[n:n+16000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: business-column-qa
+          path: /tmp/bcol-qa/
+          retention-days: 7
