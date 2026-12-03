@@ -27,6 +27,40 @@ jobs:
           node bc-field-tools/tests/mobile-smoke.cjs
           node bc-field-tools/tests/electrical-mobile-smoke.cjs
           node bc-field-tools/tests/unified-price-mobile-smoke.cjs
+      - name: Verify deployed files match approved release blobs
+        run: |
+          python3 - <<'PY'
+          import hashlib, urllib.request
+          files = {
+              'index.html':'8de513edd76e40dcf982d0cb49c8e9a63dd4c65a',
+              'app.js':'91c64a463e8b57fab917347bc4e66cfd49f6bcd0',
+              'unified-prices.js':'941c06a2e4405b5da93567493a925822f542c7d5',
+              'unified-price-ui.js':'f459a9912bad6337476b86af18b3028e7da86627',
+              'estimate.js':'4fe069b828db2cb616a126c5698d66410eca3797',
+          }
+          for name, expected in files.items():
+              with urllib.request.urlopen('https://teruya1229.github.io/bc-field-tools/'+name+'?v=20261203-001', timeout=15) as r:
+                  assert r.status == 200
+                  data = r.read()
+              actual = hashlib.sha1(('blob %d' % len(data)).encode() + bytes([0]) + data).hexdigest()
+              assert actual == expected, (name, actual, expected)
+              print('LIVE_FILE_PASS', name, actual)
+          PY
+      - name: Public app isolated synthetic E2E (read-only network)
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('bc-field-tools/tests/unified-price-mobile-smoke.cjs')
+          s = p.read_text()
+          original = "r=>r.request().url().startsWith('http://127.0.0.1:8765/')?r.continue():r.abort()"
+          replacement = "r=>{const q=r.request(),u=new URL(q.url());return ['GET','HEAD'].includes(q.method())&&u.origin==='https://teruya1229.github.io'&&/^\\/bc-field-tools\\/(?:[a-z0-9-]+\\.(?:js|css|html))?$/i.test(u.pathname)?r.continue():r.abort()}"
+          assert s.count(original)==1
+          s=s.replace(original,replacement).replace('http://127.0.0.1:8765/bc-field-tools/?view=estimate','https://teruya1229.github.io/bc-field-tools/?view=estimate&v=20261203-001')
+          s=s.replace("'unified-price-'+w+'.png'","'unified-price-live-'+w+'.png'").replace("UNIFIED_PRICE_E2E PASS","LIVE_UNIFIED_PRICE_E2E PASS")
+          s=s.replace('await waitBoot(page);','await waitBoot(page);assert.equal(await page.evaluate(()=>BCFDApp.APP_VERSION),\'2026.12.03-001\');')
+          Path('bc-field-tools/tests/unified-price-live-smoke.cjs').write_text(s)
+          PY
+          NODE_PATH="$GITHUB_WORKSPACE/node_modules" node bc-field-tools/tests/unified-price-live-smoke.cjs
       - name: Upload synthetic-only diagnostic screenshots
         if: always()
         uses: actions/upload-artifact@v4
