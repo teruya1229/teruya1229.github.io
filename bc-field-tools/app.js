@@ -1879,6 +1879,10 @@
     if (!quoteState.selected[id]) quoteState.selected[id] = { checked: false, qty: 1 };
     const nextChecked = !quoteState.selected[id].checked;
     if (nextChecked) {
+      if (id === E.NIGHT_EARLY_ID) {
+        const nightConflict = window.BCUnifiedPrices?.refrigeratorNightConflict(quoteState, id);
+        if (nightConflict) { window.alert(nightConflict); return; }
+      }
       const collision = E.electricConflicts(quoteState, id);
       if (collision) { window.alert(collision); return; }
       E.lockLinePrice(quoteState, id);
@@ -2048,6 +2052,8 @@
     }
     if (t.id === "cta-to-estimate") { goToEstimateFromField(); return; }
     if (t.id === "cta-copy") {
+      const nightConflict = window.BCUnifiedPrices?.refrigeratorNightConflict(quoteState);
+      if (nightConflict) { window.alert(nightConflict); return; }
       const conflict = window.BCEstimate.electricConflicts(quoteState);
       if (conflict) { window.alert("工事項目の重複を確認してください。\\n" + conflict); return; }
       const text = window.BCEstimate.quoteText(quoteState);

@@ -52,9 +52,15 @@
   if(mode==='standard'){const first=find('RF001','\u53f0'),next=find('RF002','\u53f0');if(next.amount>first.amount)fail('Second rate exceeds first');return [line(first,1),...(quantity>1?[line(next,quantity-1)]:[])];}
   if(mode==='ac')return [line(find('RF003','\u57fa'),quantity)];if(mode==='annual')return [line(find('RF004','\u57fa'),quantity)];fail('Unknown mode');
  }
+ function refrigeratorNightConflict(state,candidate){
+  if(!state||state.pricingVersion==='legacy'||!Array.isArray(state.custom))return '';
+  const active=candidate==='night_early'||state.selected?.night_early?.checked;
+  const hasImported=state.custom.some(r=>String(r.name||'').startsWith('\u696d\u52d9\u7528\u51b7\u8535\u5eab\u30fb\u51b7\u51cd\u5eab '));
+  return active&&hasImported?'\u51b7\u8535\u5eab\u6e05\u6383\u306f\u591c\u9593\u65e9\u671d\u306e\u81ea\u52d5\u52a0\u7b97\u306e\u5bfe\u8c61\u5916\u3067\u3059\u3002\u500b\u5225\u898b\u7a4d\u3068\u3057\u3066\u78ba\u8a8d\u3057\u3066\u304f\u3060\u3055\u3044\u3002':'';
+ }
  function guardRefrigerator(state){if(!state||!Array.isArray(state.custom))fail('Invalid quote');if(state.pricingVersion==='legacy')fail('Legacy quote: use a new case');if(state.selected?.night_early?.checked)fail('\u591c\u9593\u65e9\u671d\u306e\u81ea\u52d5\u52a0\u7b97\u306f\u81ea\u7531\u8ffd\u52a0\u3092\u542b\u307e\u306a\u3044\u305f\u3081\u3001\u500b\u5225\u78ba\u8a8d');if(state.custom.some(r=>/\u51b7\u8535\u5eab|\u51b7\u51cd\u5eab|\u30b3\u30f3\u30c7\u30f3\u30b5\u30fc|RF00[1-4]/i.test(String(r.name||''))))fail('\u65e2\u306b\u51b7\u8535\u5eab\u660e\u7d30\u304c\u3042\u308a\u307e\u3059');}
  function load(storage){const s=storage.getItem(STORAGE);return s?parse(s):null;}
  function save(storage,book){const checked=parse(book);const value=JSON.stringify(checked);storage.setItem(STORAGE,value);if(storage.getItem(STORAGE)!==value)fail('Save readback mismatch');return checked;}
- const api={TYPE,STORAGE,GROUPS,LABELS,MAP,parse,filter,priceLabel,legacyPreview,mappedLine,applyMapped,refrigerator,guardRefrigerator,load,save};
+ const api={TYPE,STORAGE,GROUPS,LABELS,MAP,parse,filter,priceLabel,legacyPreview,mappedLine,applyMapped,refrigerator,guardRefrigerator,refrigeratorNightConflict,load,save};
  if(typeof module==='object'&&module.exports)module.exports=api;else root.BCUnifiedPrices=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
