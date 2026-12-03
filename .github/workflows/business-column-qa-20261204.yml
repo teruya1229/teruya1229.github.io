@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      QA_MODE: isolated
+      QA_MODE: live
     steps:
       - uses: actions/checkout@v4
         with:
@@ -76,33 +76,6 @@ jobs:
           }
           (async()=>{const b=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});const tasks=urls.flatMap(u=>[1440,390,320].map(w=>[u,w]));let i=0;try{await Promise.all(Array.from({length:3},async()=>{while(i<tasks.length){const [u,w]=tasks[i++];await check(b,u,w)}}))}finally{await b.close()}fs.writeFileSync('/tmp/bcol-qa/report.json',JSON.stringify(rows,null,2));console.log('COL_SUMMARY '+JSON.stringify({mode:process.env.QA_MODE,passed:rows.filter(r=>r.pass).length,total:rows.length,images:rows.reduce((n,r)=>n+(r.images||0),0),failed:rows.filter(r=>!r.pass)}));if(rows.some(r=>!r.pass))process.exitCode=1})().catch(e=>{console.error(e);process.exit(1)});
           JS
-      - name: Build visual review previews
-        if: always()
-        run: |
-          python - <<'PY'
-          from PIL import Image, ImageOps, ImageDraw
-          import glob,os,base64
-          for width in [1440,390,320]:
-              files=sorted(glob.glob('/tmp/bcol-qa/*-'+str(width)+'.jpg'))
-              if not files: continue
-              thumbs=[]
-              for p in files:
-                  im=Image.open(p).convert('RGB')
-                  im.thumbnail((390,1000))
-                  thumbs.append((p,im))
-              cols=3
-              boxw=410; boxh=max(i.height for _,i in thumbs)+32
-              canvas=Image.new('RGB',(cols*boxw,((len(thumbs)+cols-1)//cols)*boxh),'white')
-              d=ImageDraw.Draw(canvas)
-              for k,(p,im) in enumerate(thumbs):
-                  x=(k%cols)*boxw;y=(k//cols)*boxh
-                  d.text((x+5,y+3),os.path.basename(p),fill='black')
-                  canvas.paste(im,(x+5,y+23))
-              out='/tmp/bcol-qa/review-'+str(width)+'.jpg'
-              canvas.save(out,quality=65)
-              b=base64.b64encode(open(out,'rb').read()).decode()
-              for n in range(0,len(b),16000):print('B64_'+str(width)+' '+b[n:n+16000])
-          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
