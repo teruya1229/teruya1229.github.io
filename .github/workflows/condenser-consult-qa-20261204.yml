@@ -1,0 +1,86 @@
+name: Condenser consultation isolated QA
+on:
+  push:
+    branches: [qa/condenser-symptom-consult-20261204]
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Browser and baseline
+        run: |
+          git worktree add --detach /tmp/bc-before 12593a7676172728d9cff9ce98d21fe068a06b8c
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.58.2
+          if ! fc-list :lang=ja | grep -q .; then sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; fi
+          mkdir -p /tmp/bc-qa
+      - name: Check protected markup and render three widths
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright'), fs=require('fs'),path=require('path'),assert=require('assert/strict');
+          const file='business-cleaning/index.html', root='https://teruya1229.github.io', base='/tmp/bc-before', after=process.cwd();
+          const old=fs.readFileSync(path.join(base,file),'utf8'), now=fs.readFileSync(path.join(after,file),'utf8');
+          const tags=(s,re)=>[...s.matchAll(re)].map(x=>x[0]);
+          for(const re of [/(?:href|src|data-cta-location|data-service-interest)="[^"]*"/g,/<img\b[^>]*>/gi,/<style\b[^>]*>[\s\S]*?<\/style>/gi,/[0-9][0-9,]*\s*円/g,/<iframe\b[\s\S]*?<\/iframe>/gi])assert.deepEqual(tags(old,re),tags(now,re),'protected '+re);
+          const scripts=s=>tags(s,/<script\b[^>]*>[\s\S]*?<\/script>/gi).filter(v=>!v.includes('application/ld+json'));
+          assert.deepEqual(scripts(old),scripts(now),'GA4 or JS changed');
+          async function inspect(browser,dir,width,live=false){
+            const ctx=await browser.newContext({viewport:{width,height:width===1440?900:width===390?844:568},deviceScaleFactor:1,reducedMotion:'reduce'});
+            const page=await ctx.newPage(),errors=[],bad=[];
+            await ctx.route('**/*',async r=>{
+              const u=new URL(r.request().url());
+              if(u.protocol==='data:'||u.protocol==='blob:')return r.continue();
+              if(u.origin!==root||r.request().method()!=='GET')return r.abort('blockedbyclient');
+              if(live)return r.continue();
+              let f=path.resolve(dir,'.'+decodeURIComponent(u.pathname));
+              if(!f.startsWith(dir+path.sep))return r.abort();
+              try{if(fs.statSync(f).isDirectory())f=path.join(f,'index.html');return r.fulfill({path:f})}catch{return r.fulfill({status:404,body:'missing'})}
+            });
+            await page.addInitScript(()=>{window.__events=[];Object.defineProperty(window,'gtag',{configurable:true,get:()=> (...a)=>window.__events.push(a),set:()=>{}})});
+            page.on('pageerror',e=>errors.push(e.message));
+            page.on('response',r=>{if(r.url().startsWith(root)&&r.status()>=400)bad.push(r.url())});
+            try{
+              const res=await page.goto(root+'/business-cleaning/',{waitUntil:'domcontentloaded',timeout:30000});
+              assert.equal(res.status(),200);
+              assert.equal((await res.text()).trim(),fs.readFileSync(path.join(dir,file),'utf8').trim(),'HTML mismatch');
+              await page.locator('img').evaluateAll(es=>es.forEach(i=>i.loading='eager'));
+              await page.evaluate(async()=>{await Promise.all([...document.images].filter(i=>new URL(i.currentSrc||i.src,location.href).origin===location.origin).map(i=>i.decode().catch(()=>{})));await document.fonts.ready});
+              const out=await page.evaluate(()=>{
+                const c=document.querySelector('#condenser'),a=c.querySelector('[data-service-interest="condenser"]'),h=document.querySelector('h1'),hero=document.querySelector('[data-cta-location="hero"]');
+                const rect=e=>{const r=e.getBoundingClientRect();return {x:r.x,w:r.width,h:r.height,y:r.top+scrollY,overflow:e.scrollWidth-e.clientWidth}};
+                return {overflow:document.documentElement.scrollWidth-innerWidth,hero:rect(hero),heading:rect(c.querySelector('h2')),cta:rect(a),ctaText:a.textContent.trim(),href:a.getAttribute('href'),image:[...document.images].filter(i=>new URL(i.currentSrc||i.src,location.href).origin===location.origin).map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0})),photos:[...c.querySelectorAll('img')].map(i=>({src:i.getAttribute('src'),ok:i.complete&&i.naturalWidth>0,...rect(i)})),faq:document.querySelectorAll('details summary').length};
+              });
+              let count=0;
+              if(dir===after){
+                assert.equal(out.ctaText,'型番と写真で洗浄を相談する');
+                for(const el of [out.heading,out.cta,...out.photos])assert(el.x>=-1&&el.x+el.w<=width+1&&el.overflow<=1,'condenser geometry '+JSON.stringify(el));
+                assert(out.photos.every(i=>i.ok),'condenser photo');
+                const summaries=page.locator('details summary');
+                for(let i=0;i<await summaries.count();i++){let s=summaries.nth(i);if(!await s.isVisible())continue;let d=s.locator('..'),was=await d.evaluate(e=>e.open);await s.click();assert.notEqual(await d.evaluate(e=>e.open),was);await s.click();assert.equal(await d.evaluate(e=>e.open),was);count++;}
+                await page.evaluate(()=>{window.__events=[];document.addEventListener('click',e=>{if(e.target.closest('[data-service-interest="condenser"]'))e.preventDefault()},true)});
+                const cta=page.locator('#condenser [data-service-interest="condenser"]');await cta.click();
+                const ev=await page.evaluate(()=>window.__events.filter(a=>a[0]==='event').map(a=>a[1]));
+                for(const n of ['business_contact_click','business_condenser_contact_click','cta_click'])assert.equal(ev.filter(v=>v===n).length,1,n+' event');
+                out.events=ev;
+                await page.locator('#condenser').screenshot({path:'/tmp/bc-qa/condenser-'+width+'.png',animations:'disabled'});
+                await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:'/tmp/bc-qa/hero-'+width+'.png',animations:'disabled'});
+              }
+              return {...out,faqTest:count,errors,bad};
+            }finally{await ctx.close()}
+          }
+          (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});try{for(const width of [1440,390,320]){const a=await inspect(browser,base,width),b=await inspect(browser,after,width);assert(b.overflow<=1);assert.equal(b.hero.y,a.hero.y,'hero CTA moved');assert.deepEqual(b.image,a.image);assert.equal(b.faq,a.faq);assert.equal(b.href,a.href);assert.deepEqual(b.errors,a.errors);assert.deepEqual(b.bad.sort(),a.bad.sort());console.log('BC_CONDENSER_QA '+JSON.stringify({width,pass:true,hero:b.hero,heading:b.heading,cta:b.cta,photos:b.photos,images:b.image.length,broken:b.image.filter(i=>!i.ok),faq:b.faqTest,events:b.events,errors:b.errors,bad:b.bad}));}}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: condenser-consult-qa
+          path: /tmp/bc-qa/
+          retention-days: 7
