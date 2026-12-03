@@ -1,0 +1,39 @@
+name: BC field unified price validation
+on:
+  push:
+    branches: [test/bc-field-unified-price-20261203]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Full existing and price integration regression
+        working-directory: bc-field-tools
+        run: node --test tests/*.test.js
+      - name: Install isolated browser automation
+        run: |
+          npm install --no-save --no-package-lock playwright@1.58.2
+          npx playwright install --with-deps chromium
+      - name: Actual app mobile and price E2E
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/bc-field-server.log 2>&1 &
+          sleep 2
+          export NODE_PATH="$GITHUB_WORKSPACE/node_modules"
+          node bc-field-tools/tests/mobile-smoke.cjs
+          node bc-field-tools/tests/electrical-mobile-smoke.cjs
+          node bc-field-tools/tests/unified-price-mobile-smoke.cjs
+      - name: Upload synthetic-only diagnostic screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unified-price-integration-qa
+          path: |
+            ${{ runner.temp }}/unified-price-*.png
+            ${{ runner.temp }}/bc-field-mobile.png
+            ${{ runner.temp }}/bc-field-preview.png
+          if-no-files-found: ignore

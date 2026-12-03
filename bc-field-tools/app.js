@@ -2,7 +2,7 @@
   "use strict";
 
   /** 公開版バージョン（表示・cache-buster・?v= を一致させる） */
-  const APP_VERSION = "2026.11.07-001";
+  const APP_VERSION = "2026.12.03-001";
   /** 公開可能な anon key のみ（Edge gateway用。特権キーや外部API秘密は載せない） */
   const SUPABASE_ANON_KEY =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFodG1pb2JxZW16cnBxeG93ZXZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyNzE3MTEsImV4cCI6MjA5OTg0NzcxMX0.rtOtISU6UvH7Lue7pxW5dTQ5Jy0XWuBflSknuyiFtE4";
@@ -2181,6 +2181,24 @@
   switchView(initialView);
   initEmptyUi();
   applyAppVersionLabels();
+  if (window.BCUnifiedPriceUI && window.BCUnifiedPrices) {
+    window.BCUnifiedPriceUI.mount({
+      host: el("unified-price-host"),
+      getPrices: () => window.BCEstimate.effectivePrices(loadWorkingQuoteState()),
+      addMapped: (line) => {
+        const next = window.BCUnifiedPrices.applyMapped(loadWorkingQuoteState(), line, window.BCEstimate);
+        persistQuote(next);
+        renderEstimate();
+      },
+      addRefrigerator: (lines) => {
+        const state = loadWorkingQuoteState();
+        window.BCUnifiedPrices.guardRefrigerator(state);
+        const next = { ...state, custom: [...state.custom, ...lines] };
+        persistQuote(next);
+        renderEstimate();
+      },
+    });
+  }
 
   window.createCaseSnapshot = createCaseSnapshot;
   window.applyCaseSnapshot = applyCaseSnapshot;
