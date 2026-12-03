@@ -2,7 +2,7 @@
   "use strict";
 
   /** 公開版バージョン（表示・cache-buster・?v= を一致させる） */
-  const APP_VERSION = "2026.11.07-001";
+  const APP_VERSION = "2026.12.03-001";
   /** 公開可能な anon key のみ（Edge gateway用。特権キーや外部API秘密は載せない） */
   const SUPABASE_ANON_KEY =
     "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFodG1pb2JxZW16cnBxeG93ZXZjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyNzE3MTEsImV4cCI6MjA5OTg0NzcxMX0.rtOtISU6UvH7Lue7pxW5dTQ5Jy0XWuBflSknuyiFtE4";
@@ -1879,6 +1879,10 @@
     if (!quoteState.selected[id]) quoteState.selected[id] = { checked: false, qty: 1 };
     const nextChecked = !quoteState.selected[id].checked;
     if (nextChecked) {
+      if (id === E.NIGHT_EARLY_ID) {
+        const nightConflict = window.BCUnifiedPrices?.refrigeratorNightConflict(quoteState, id);
+        if (nightConflict) { window.alert(nightConflict); return; }
+      }
       const collision = E.electricConflicts(quoteState, id);
       if (collision) { window.alert(collision); return; }
       E.lockLinePrice(quoteState, id);
@@ -2048,6 +2052,8 @@
     }
     if (t.id === "cta-to-estimate") { goToEstimateFromField(); return; }
     if (t.id === "cta-copy") {
+      const nightConflict = window.BCUnifiedPrices?.refrigeratorNightConflict(quoteState);
+      if (nightConflict) { window.alert(nightConflict); return; }
       const conflict = window.BCEstimate.electricConflicts(quoteState);
       if (conflict) { window.alert("工事項目の重複を確認してください。\\n" + conflict); return; }
       const text = window.BCEstimate.quoteText(quoteState);
@@ -2181,6 +2187,24 @@
   switchView(initialView);
   initEmptyUi();
   applyAppVersionLabels();
+  if (window.BCUnifiedPriceUI && window.BCUnifiedPrices) {
+    window.BCUnifiedPriceUI.mount({
+      host: el("unified-price-host"),
+      getPrices: () => window.BCEstimate.effectivePrices(loadWorkingQuoteState()),
+      addMapped: (line) => {
+        const next = window.BCUnifiedPrices.applyMapped(loadWorkingQuoteState(), line, window.BCEstimate);
+        persistQuote(next);
+        renderEstimate();
+      },
+      addRefrigerator: (lines) => {
+        const state = loadWorkingQuoteState();
+        window.BCUnifiedPrices.guardRefrigerator(state);
+        const next = { ...state, custom: [...state.custom, ...lines] };
+        persistQuote(next);
+        renderEstimate();
+      },
+    });
+  }
 
   window.createCaseSnapshot = createCaseSnapshot;
   window.applyCaseSnapshot = applyCaseSnapshot;
