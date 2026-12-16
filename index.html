@@ -35,10 +35,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="BCサービス｜家電・エアコン・清掃・電気・住宅設備の総合窓口">
   <meta name="twitter:description" content="沖縄のBCサービス。エアコン・家電・清掃・電気・住宅設備まで、家のことをまとめて相談できる窓口です。">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./hub.css">
+
 
   <script type="application/ld+json">
   {
@@ -140,503 +137,369 @@
 <!-- BCQ:CSS:END -->
 <link rel="stylesheet" href="/assets/bc-work-reels.css?v=20261127a">
 <script defer src="/assets/bc-work-reels.js?v=20261127a"></script>
+<link rel="stylesheet" href="./home-v4.css">
 </head>
-<body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="/" aria-label="BCサービス ホーム">
-        <img src="./cursor-test/images/logo-bc.png" alt="" width="40" height="40">
-        <span class="logo-text">BCサービス</span>
-      </a>
-      <nav class="header-nav" aria-label="メインメニュー">
-        <ul>
-          <li><a href="#services">サービス</a></li>
-          <li><a href="#about">BCサービスについて</a></li>
-          <li><a href="#cases">施工事例</a></li>
-          <li><a href="#features">特徴</a></li>
-          <li><a href="#contact">相談</a></li>
-        </ul>
-      </nav>
-      <a class="btn-line header-cta" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer" data-cta-location="header">LINEで相談する</a>
+<body id="top">
+<svg class="glyphs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+<defs>
+<symbol id="s-arrow" viewBox="0 0 24 24"><path d="M2.5 12h18M14 5.5 21 12l-7 6.5"/></symbol>
+<symbol id="s-tel" viewBox="0 0 24 24"><path d="M5 3 2.8 5.1c-2 3.3 3.5 10.1 6.9 12.9s7.3 4.7 9.3 3.1l2.5-2.4c.4-.6.5-1.1 0-1.6l-4.4-3.2c-.5-.3-1-.3-1.5.1l-2 1.8c-2.4-1.2-4.7-3.6-5.8-5.8l1.7-2c.4-.5.4-1 .1-1.5L6.7 2.9A1.2 1.2 0 0 0 5 3Z"/></symbol>
+<symbol id="s-msg" viewBox="0 0 28 28"><path fill="currentColor" stroke="none" d="M14 2C6.6 2 1 6.7 1 12.3 1 17.5 5.4 21.5 12 22.5c1.2.2.2 2.5.1 3.1-.1.7.6.7 1.2.5 3.3-1.5 9.1-5 11.9-8.5A8.5 8.5 0 0 0 27 12.3C27 6.7 21.4 2 14 2Z"/><g stroke="var(--chat,#135948)" stroke-width="1.45"><path d="M5.6 10v5h2.8m2-5v5m2.4 0v-5l3.6 5v-5m6 0h-3.3v5h3.3M19.1 12.5H22"/></g></symbol>
+<symbol id="s-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="s-zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></symbol>
+<symbol id="s-home" viewBox="0 0 60 52">
+<path d="M4 25 28 5l24 20M10 21v24h26m10-25v8M16 13V7h7v1m-3 37V30h11v15"/><path class="honey" d="M48 8v10m-5-5h10M8 35h7v10H8z" fill="none"/><path d="M45 45 35 35l4-4 10 10-1 6Zm-6-5 7-7a7 7 0 0 1 9-7l-5 5 3 3 5-4a7 7 0 0 1-8 7l-6 6" transform="translate(-1) scale(.99)"/></symbol>
+<symbol id="s-air" viewBox="0 0 60 52"><rect x="4" y="7" width="52" height="23" rx="3"/><path d="M9 30v-7h42v7M10 26.5h40m-8-13h6"/><path class="honey" d="M19 35c0 13-15 12-11 5m22-5v12m11-12c0 13 15 12 11 5"/></symbol>
+<symbol id="s-washer" viewBox="0 0 60 52"><rect x="12" y="4" width="36" height="43" rx="3"/><path d="M12 14h36M18 9h8M16 47v2m28-2v2"/><circle cx="30" cy="30" r="11"/><path class="honey" d="M20 30q4-4 10 0t10 0M36 9h1m4 0h1"/></symbol>
+<symbol id="s-light" viewBox="0 0 60 52"><path d="M30 3v11m-5 0h10v5H25zM10 33c3-10 10-14 20-14s17 4 20 14zM25 33a5 5 0 0 0 10 0"/><path class="honey" d="M30 43v5m-11-8-4 5m26-5 4 5"/></symbol>
+<symbol id="s-rates" viewBox="0 0 60 52"><rect x="13" y="5" width="34" height="42" rx="2"/><path d="M20 13h12m-12 7h20m-20 7h12m-12 7h7"/><path class="honey" d="M33 30l5 6 5-6m-5 6v7m-4-6h8m-8 3h8"/></symbol>
+<symbol id="s-goods" viewBox="0 0 60 52"><rect x="8" y="4" width="26" height="43" rx="2.5"/><path d="M8 28h26M14 14v7m0 12v7M45 3v9m-7 9 4-9h7l5 9zm-9 0a4 4 0 0 0 8 0"/><path class="honey" d="M45.5 31v6m-6-8-3 5m15-5 3 5"/></symbol>
+<symbol id="s-clean" viewBox="0 0 60 52"><path d="M8 46V31c0-5 9-9 9-13v-4h8v7l4 10v15ZM8 33h21m-12-19L10 8V5h23v8h-8M28 14l5 6m-3-14v6M17 19h8m9 27h18v-8H34a4 4 0 0 0 0 8m4-4h15"/><path class="honey" d="M46 11q0 9 8.5 10Q46 22 46 31q0-9-8.5-10Q46 20 46 11Zm-8-4h5m-2.5-2.5v5"/></symbol>
+<symbol id="s-firm" viewBox="0 0 60 52"><path d="M3 46h54M9 46V7l25-3v42M34 18l17 4v24M18 46V35h8v11m15-18h3m-3 6h3m-3 6h3"/><path class="honey" d="M16 14h3m6-1h3m-12 8h3m6-1h3m-12 8h3m6-1h3"/></symbol>
+<symbol id="s-move" viewBox="0 0 60 52"><path d="M7 10h32v29H20m-10 0H6m33-21h9l8 11v10h-4m-10 0h-3m6-20v10h11M3 19h14M1 25h10m-6 6h10"/><circle cx="15" cy="40" r="5"/><circle cx="47" cy="40" r="5"/><path class="honey" d="M18 10h9v9l-4.5-2.5L18 19Z"/></symbol>
+</defs>
+</svg>
+
+<a class="skip" href="#main">本文へ移動</a>
+<header class="mast">
+<div class="mast-in">
+ <a href="/" class="brand" aria-label="BCサービス ホーム"><img src="./assets/brand-bc.webp" width="56" height="56" alt=""><span>BCサービス</span></a>
+ <nav aria-label="メインメニュー" class="nav"><a href="#about">私たちについて</a><a href="#services">サービス</a><a href="#cases">施工事例</a><a href="#voices">お客様の声</a><a href="#prices">料金案内</a><a href="#company">会社概要</a><a href="#features">初めての方へ</a></nav>
+ <div class="connect">
+  <div class="call"><a class="action phone" href="tel:05017241338" aria-label="電話をかける 050-1724-1338" data-cta-location="hero"><svg class="ic tel" aria-hidden="true"><use href="#s-tel"></use></svg><span>050-1724-1338</span></a><span>電話受付　9:00〜18:00</span></div>
+  <a class="action line" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer" data-cta-location="header"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談</a>
+  <button id="toggle" aria-label="メニューを開く" aria-controls="drawer" aria-expanded="false"><span></span><span></span></button>
+ </div>
+</div>
+<nav id="drawer" aria-label="スマートフォン用メニュー" hidden><a href="#about">私たちについて</a><a href="#services">サービス</a><a href="#cases">施工事例</a><a href="#voices">お客様の声</a><a href="#prices">料金案内</a><a href="#company">会社概要</a><a href="#features">初めての方へ</a><a href="#quality">施工品質・返金保証</a><a href="#area">対応エリア</a><a href="#faq">よくあるご質問</a><a href="#contact">お問い合わせ</a></nav>
+</header>
+<main id="main">
+<div data-view="home">
+<section class="hero" aria-labelledby="hero-title">
+ <picture><source media="(max-width:760px)" srcset="./assets/okinawa-living-sm.webp"><img src="./assets/okinawa-living.webp" width="2022" height="778" alt="沖縄の海を望む木のダイニング。住空間のイメージ" fetchpriority="high"></picture>
+ <div class="wrap lead">
+  <p class="eyebrow">沖縄・南城市の住まいの相談窓口</p>
+  <h1 id="hero-title"><span>暮らしに、</span><br><span>ずっと寄り添う。</span></h1>
+  <p class="intro">エアコンも、洗濯機も、水まわりも。<br>洗うか、直すか、買い替えるか。</p>
+  <div class="hero-tools"><a class="discover" href="#services">サービスを探す<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="action line" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer" data-cta-location="hero"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>写真で相談</a></div>
+ </div>
+ <small class="credit">住空間のイメージ</small>
+</section>
+<nav class="quick" aria-label="目的から探す"><div class="wide"><a href="#svc-air" aria-label="エアコン・空調"><svg class="ic air" aria-hidden="true"><use href="#s-air"></use></svg><span>エアコン<br>洗浄・修理</span></a>
+<a href="#svc-washer" aria-label="洗濯機クリーニング"><svg class="ic washer" aria-hidden="true"><use href="#s-washer"></use></svg><span>洗濯機<br>分解洗浄</span></a>
+<a href="#svc-clean" aria-label="ハウスクリーニング"><svg class="ic clean" aria-hidden="true"><use href="#s-clean"></use></svg><span>ハウス<br>クリーニング</span></a>
+<a href="#svc-goods" aria-label="新品家電の販売・設置"><svg class="ic goods" aria-hidden="true"><use href="#s-goods"></use></svg><span>新品家電<br>販売・設置</span></a>
+<a href="#svc-light" aria-label="照明の販売・交換"><svg class="ic light" aria-hidden="true"><use href="#s-light"></use></svg><span>照明器具<br>取付・交換</span></a>
+<a href="#svc-home" aria-label="住宅設備・リフォーム"><svg class="ic home" aria-hidden="true"><use href="#s-home"></use></svg><span>住宅設備<br>リフォーム</span></a>
+<a href="#svc-firm" aria-label="法人・店舗の清掃"><svg class="ic firm" aria-hidden="true"><use href="#s-firm"></use></svg><span>店舗・施設<br>法人清掃</span></a>
+<a href="#svc-move" aria-label="引越し・新生活"><svg class="ic move" aria-hidden="true"><use href="#s-move"></use></svg><span>引越し<br>新生活</span></a>
+<a class="rate-shortcut" href="#prices"><svg class="ic yen" aria-hidden="true"><use href="#s-rates"></use></svg><span>料金一覧</span></a></div></nav>
+<section class="about space" id="about" aria-labelledby="about-title">
+ <div class="wrap spread">
+  <div class="story">
+   <p class="tag">About us</p>
+   <h2 id="about-title">まだ使えるなら、<br>そのまま長く。</h2>
+   <p>「そろそろ買い替えたほうがいいですか？」</p>
+   <p>そう聞かれたら、まず汚れや部品の状態を見ます。洗うだけで使い続けられるなら、その方法を。部品の交換が必要なら、新品に替えた場合と費用を比べます。</p>
+   <p>清掃の現場で17年。あと何年使いたいかも伺って、費用と仕上がりの違いをお伝えします。</p>
+   <div id="representative"><img src="/assets/rep-teruya.webp" width="78" height="78" alt="BCサービス代表 照屋昴" loading="lazy">
+     <div><p id="rep-name">BCサービス 代表　<strong>照屋 昴</strong></p>
+     <a class="textlink" href="/representative/">代表の想いを読む<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
     </div>
-  </header>
-
-  <main>
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <p class="hero-brand">BCサービス</p>
-          <h1 id="hero-title">洗う？直す？買い替える？<br>家のことを、ひとつの窓口で。</h1>
-          <p class="hero-lead">掃除しても落ちない汚れ、調子の悪い家電、そろそろ替えたい設備。<br>現場経験17年の代表が、清掃・修理・交換の必要性を整理します。専門業者との連携もお任せください。</p>
-
-
-          <p class="hero-note">南城市を拠点に、沖縄南部を中心に対応しています。</p>
-        </div>
-        <div class="hero-visual">
-          <figure class="hero-figure">
-            <img
-              class="hero-work"
-              src="./cursor-test/assets/hero-fv-home-v2-768.webp"
-              srcset="./cursor-test/assets/hero-fv-home-v2-768.webp 768w, ./cursor-test/assets/hero-fv-home-v2-1440.webp 1440w"
-              sizes="(min-width: 768px) 46vw, 92vw"
-              width="768"
-              height="1024"
-              alt="天井カセットエアコンを高圧洗浄している現場の作業風景"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            >
-            <figcaption class="hero-person">
-              <img src="./assets/rep-teruya.webp" width="600" height="600" alt="" loading="eager" decoding="async">
-              <span>代表 照屋 昴</span>
-            </figcaption>
-          </figure>
-        </div>
-        <div class="hero-actions">
-          <div class="hero-cta">
-            <a class="btn-line" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer" data-cta-location="hero">LINEで相談する</a>
-            <a class="btn-tel" href="tel:05017241338" data-cta-location="hero">電話する 050-1724-1338</a>
-          </div>
-          <p class="hero-note"><a href="#services">困りごとからサービスを探す ↓</a> ／ <a href="/prices/">サービス料金の目安を見る →</a></p>
-<!-- BCQ:HERO:BEGIN -->
-<div class="bcq-brief"><svg class="bcq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-11V5l-8-3-8 3v6c0 7.5 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><div class="bcq-brief-copy"><strong class="bcq-title">対象施工の品質・返金保証</strong><span class="bcq-summary">BCサービスが契約上責任を負う対象施工の不備は無料で手直し。改善できない場合は該当施工料金を返金します。</span><span class="bcq-note">施工完了日から14日以内のご連絡が対象。経年劣化・契約範囲外などは対象外です。 <a class="bcq-link" href="/quality-guarantee/#contract">返金保証の適用条件について</a></span></div></div>
-<!-- BCQ:HERO:END -->
-        </div>
-      </div>
-    </section>
-
-    <section class="trust-bar" aria-label="BCサービスの基本情報">
-      <div class="container">
-        <ul class="trust-bar-list">
-          <li>
-            <span class="trust-full">清掃・現場経験17年</span>
-            <span class="trust-short">現場経験17年</span>
-          </li>
-          <li>第二種電気工事士</li>
-          <li>
-            <span class="trust-full">南城市を拠点に沖縄南部対応</span>
-            <span class="trust-short">沖縄南部対応</span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="services" aria-labelledby="services-title">
-      <div class="container">
-        <h2 id="services-title">まず、今困っていることを教えてください。</h2>
-        <p class="section-lead">汚れを落としたい、機器の調子が悪い、新しい設備に替えたい。まずは今の困りごとに近い案内をご覧ください。何を頼むべきか決まっていなくても、LINEでご相談いただけます。</p>
-
-        <div class="service-group">
-          <header class="service-group-head">
-            <p class="service-group-name">洗う</p>
-            <p class="service-group-desc">エアコン・住まいの清掃</p>
-          </header>
-          <ul class="service-group-grid">
-            <li>
-              <a class="service-card" href="/cursor-test/">
-                <span class="service-card-visual">
-                  <img class="pos-home-ac" src="./assets/svc-home-ac.webp" width="800" height="600" alt="カバーを外した家庭用壁掛けエアコンの洗浄準備" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">家庭向け</span>
-                  <h3>エアコンクリーニング</h3>
-                  <p>吹き出し口の黒ずみやニオイが気になる。汚れ・機種に合う分解洗浄をご案内します。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="service-card" href="/complete-disassembly/">
-                <span class="service-card-visual">
-                  <img class="pos-parts" src="./assets/svc-full-disassembly.webp" width="800" height="1067" alt="取り外したエアコンのファンと内部パーツを洗浄した状態" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">エアコン</span>
-                  <h3>完全分解洗浄</h3>
-                  <p>通常洗浄では届きにくい汚れが気になる方へ。送風ファンなどの部品を外して洗浄します。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="service-card" href="/house-cleaning/">
-                <span class="service-card-visual">
-                  <img class="pos-floor" src="./assets/svc-house-clean.webp" width="800" height="1067" alt="ワックス後の床が光を反射している清掃現場" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">清掃</span>
-                  <h3>ハウスクリーニング</h3>
-                  <p>油汚れ・水あか・床のくすみなど、自分では落としにくい汚れを必要な場所から。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="service-card" href="/washing-machine-cleaning/">
-                <span class="service-card-visual">
-                  <img src="./cursor-test/images/washer-cleaning-after.jpg" width="600" height="400" alt="BCサービスの洗濯機クリーニングで洗浄した洗濯槽" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">家庭向け</span>
-                  <h3>洗濯機クリーニング</h3>
-                  <p>縦型・ドラム式の分解洗浄。型番・写真を送って事前にご相談いただけます。</p>
-                  <span class="service-more">料金・施工動画を見る →</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="service-card" href="/business-cleaning/">
-                <span class="service-card-visual">
-                  <img class="pos-cassette" src="./assets/svc-business-ac.webp" width="800" height="1067" alt="業務用カセットエアコンの分解パーツを養生シートの上に置いた状態" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">法人向け</span>
-                  <h3>業務用エアコン・法人向け</h3>
-                  <p>店舗・事務所の業務用エアコン清掃や、床清掃とのまとめ相談に対応しています。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-          </ul>
-          <p style="margin:15px 0 0;font-size:0.92rem;line-height:1.85;color:#475569;">エアコンの洗浄・修理・買い替えで迷ったら、<a href="/aircon/" style="color:#0f6b71;font-weight:700;text-decoration:underline;text-underline-offset:3px;">エアコン総合相談の案内</a>をご覧ください。</p>
-        </div>
-
-        <div class="service-group">
-          <header class="service-group-head">
-            <p class="service-group-name">替える</p>
-            <p class="service-group-desc">家電・エアコンの買い替え</p>
-          </header>
-          <ul class="service-group-grid">
-            <li>
-              <a class="service-card" href="/mi-bcs/">
-                <span class="service-card-visual">
-                  <img class="pos-sales" src="./assets/svc-appliance-sales.webp" width="800" height="600" alt="リビングに横向き設置された家庭用壁掛けエアコン" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">販売</span>
-                  <h3>家電・エアコン販売</h3>
-                  <p>どの機種が合うか迷う方へ。使い方と設置条件を確認し、工事・設置まで相談できます。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="service-card" href="/mi-bcs/aircon-replacement/">
-                <span class="service-card-visual">
-                  <img src="./assets/svc-ac-replace.webp" width="800" height="600" alt="設置済みの家庭用エアコンと配管カバー" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">買い替え</span>
-                  <h3>新品エアコン買い替え</h3>
-                  <p>古いエアコンの撤去・処分を含めて相談。将来のお手入れ費用も考えて機種を選びます。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="service-group">
-          <header class="service-group-head">
-            <p class="service-group-name">付ける</p>
-            <p class="service-group-desc">照明・電気設備</p>
-          </header>
-          <ul class="service-group-grid">
-            <li>
-              <a class="service-card" href="/lighting/">
-                <span class="service-card-visual">
-                  <img class="pos-light" src="./assets/svc-lighting.webp" width="800" height="600" alt="住宅の天井に設置された円形のLED照明" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">電気</span>
-                  <h3>照明・電気設備</h3>
-                  <p>LEDシーリングライトの販売・標準取付・古い器具の処分までご相談いただけます。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <div class="service-group">
-          <header class="service-group-head">
-            <p class="service-group-name">相談する</p>
-            <p class="service-group-desc">水回り・住宅設備</p>
-          </header>
-          <ul class="service-group-grid">
-            <li>
-              <a class="service-card" href="/toilet/">
-                <span class="service-card-visual">
-                  <img class="pos-toilet" src="./toilet/assets/img/install-tank-toilet.jpg" width="1200" height="1800" alt="交換したTOTOのタンク式トイレ" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">交換</span>
-                  <h3>TOTOトイレ交換</h3>
-                  <p>149,800円〜。商品・標準交換工事・既存便器撤去処分込み。那覇市・浦添市。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="service-card" href="/washlet/">
-                <span class="service-card-visual">
-                  <img class="pos-washlet" src="./washlet/assets/img/tcf8fk58-product-large.png" width="900" height="650" alt="TOTO ウォシュレット K TCF8FK58" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">交換</span>
-                  <h3>TOTOウォシュレット交換</h3>
-                  <p>54,800円。便器はそのまま、便座のみ交換。本体・標準取付・既存便座処分込み。那覇市・浦添市。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-            <li>
-              <a class="service-card" href="/reform/">
-                <span class="service-card-visual">
-                  <img class="pos-consult" src="./assets/about-rep-inspect.webp" width="533" height="720" alt="住宅設備の現地確認を行うBCサービス代表" loading="lazy" decoding="async">
-                </span>
-                <span class="service-card-body">
-                  <span class="service-label">相談</span>
-                  <h3>住宅設備・リフォーム相談</h3>
-                  <p>一か所から複数設備まで、今替えるものとまだ使えるものを整理。</p>
-                  <span class="service-more">詳しく見る →</span>
-                </span>
-              </a>
-            </li>
-          </ul>
-          <p style="margin:16px 0 0;font-size:0.92rem;line-height:1.85;color:#475569;">引越し前後の清掃・エアコン移設・家電の準備をまとめて相談したい方は、<a href="/moving/" style="color:#0f6b71;font-weight:700;text-decoration:underline;text-underline-offset:3px;">引越し・新生活のまとめ相談</a>をご覧ください。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="container about-inner">
-        <div class="about-copy">
-          <p class="about-kicker">BCサービスとは</p>
-          <h2 id="about-title">故障や交換のたびに、業者を探し直さなくていい。</h2>
-          <p class="section-lead">BCサービスは南城市を拠点に、清掃・エアコン・家電・住宅まわりの相談を受ける地域密着の窓口です。</p>
-          <p class="about-body">清掃・現場経験17年の経験を活かし、「掃除で解決するのか」「修理・交換が必要なのか」「専門業者へつないだ方がよいのか」まで含めてご相談いただけます。内容を確認したうえで、適切な進め方をご案内します。</p>
-        </div>
-        <div class="about-media">
-          <img
-            src="./assets/about-rep-inspect-480.webp"
-            srcset="./assets/about-rep-inspect-480.webp 480w, ./assets/about-rep-inspect.webp 533w"
-            sizes="(min-width: 768px) 40vw, 92vw"
-            width="533"
-            height="720"
-            alt="エアコンの点検作業を行うBCサービス代表"
-            loading="lazy"
-            decoding="async"
-          >
-        </div>
-      </div>
-      <div class="container">
-        <p class="about-scope-lead">ご相談の内容によって、進め方は次の3つに分かれます。</p>
-        <ul class="about-scope" aria-label="対応の進み方">
-          <li>
-            <h3>自社で対応</h3>
-            <p>清掃など、BCサービスで対応できる作業は直接お伺いします。</p>
-            <ul class="about-scope-examples">
-              <li>エアコンクリーニング</li>
-              <li>完全分解洗浄</li>
-              <li>ハウスクリーニング</li>
-              <li>業務用エアコン清掃</li>
-            </ul>
-          </li>
-          <li>
-            <h3>手配して対応</h3>
-            <p>家電やエアコンは、商品選びから購入・設置の段取りまで窓口になります。</p>
-            <ul class="about-scope-examples">
-              <li>家電の商品選び・販売・配送</li>
-              <li>エアコン本体販売・取付手配</li>
-              <li>照明器具の販売・取付手配</li>
-            </ul>
-          </li>
-          <li>
-            <h3>協力会社と連携</h3>
-            <p>住宅設備や専門工事は、内容に合った専門業者と連携して進めます。</p>
-            <ul class="about-scope-examples">
-              <li>住宅設備</li>
-              <li>リフォーム</li>
-              <li>専門的な電気工事</li>
-              <li>水回り・内装などの専門工事</li>
-            </ul>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section" id="representative" aria-labelledby="rep-name">
-      <div class="container">
-        <div class="rep-inner">
-          <div class="rep-photo">
-            <img
-              src="./assets/rep-teruya.webp"
-              width="600"
-              height="600"
-              alt="BCサービス代表 照屋昴"
-              loading="lazy"
-              decoding="async"
-            >
-          </div>
-          <div class="rep-copy">
-            <p class="rep-role">代表</p>
-            <h2 id="rep-name">照屋 昴</h2>
-            <ul class="rep-creds">
-              <li>清掃・現場経験17年</li>
-              <li>第二種電気工事士</li>
-              <li>認定電気工事従事者</li>
-            </ul>
-            <div class="rep-body">
-              <p>洗ってきれいになるものもあれば、買い替えた方がいいものもあります。</p>
-              <p>現場を長く見てきたからこそ、清掃や交換、専門業者への相談まで含めて、その状況に合った方法をご案内しています。</p>
-              <p>どこに頼めばいいか分からないときも、まずはBCサービスへご相談ください。</p>
-              <p style="margin-top:16px"><a href="/representative/" style="color:#0f6b71;font-weight:700;text-decoration:underline;text-underline-offset:4px">代表者の想いを読む →</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    
-
-    <section class="section" id="cases" aria-labelledby="cases-title">
-      <div class="container">
-        <h2 id="cases-title">実際の仕事をご覧ください。</h2>
-        <p class="section-lead">現場で撮影した写真を、加工せずに掲載しています。</p>
-        <ul class="case-list">
+  </div>
+  <figure class="field">
+   <img class="field-main" src="/representative/assets/img/hero-commercial.webp" width="565" height="952" alt="業務用エアコンを分解する代表の照屋昴" loading="lazy" decoding="async">
+   <img class="field-detail" src="/aircon/assets/hero-cleaning.webp" width="1040" height="800" alt="取り外した送風ファンを手洗いする様子" loading="lazy" decoding="async">
+   <figcaption>エアコンの分解と、手洗いの様子</figcaption>
+  </figure>
+ </div>
+</section>
+<section id="cases" class="work space" aria-labelledby="cases-title">
+ <div class="wrap">
+ <div class="heading"><div><p class="tag">Our work</p><h2 id="cases-title">施工事例</h2></div><a class="textlink" href="#work-reels">施工動画を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ <ul class="case-list">
           <li class="case-card">
-            <p class="case-label">エアコン</p>
-            <h3>完全分解洗浄</h3>
+            
             <div class="ba-grid">
               <figure class="ba-item">
-                <div class="ba-frame">
-                  <img class="pos-fan-before" src="./assets/case-ac-fan-before.webp" width="900" height="1200" alt="洗浄前のエアコン送風ファン。羽根にホコリが付着している" loading="lazy" decoding="async">
-                </div>
+                <button type="button" class="ba-frame"><img class="pos-fan-before" src="./assets/case-ac-fan-before.webp" width="900" height="1200" alt="洗浄前のエアコン送風ファン。羽根にホコリが付着している" loading="lazy" decoding="async"><svg class="ic zoom" aria-hidden="true"><use href="#s-zoom"></use></svg></button>
                 <figcaption>施工前</figcaption>
               </figure>
               <figure class="ba-item">
-                <div class="ba-frame">
-                  <img class="pos-fan-after" src="./assets/case-ac-fan-after.webp" width="1200" height="900" alt="洗浄後のエアコン送風ファン。羽根の汚れが落ちている" loading="lazy" decoding="async">
-                </div>
+                <button type="button" class="ba-frame"><img class="pos-fan-after" src="./assets/case-ac-fan-after.webp" width="1200" height="900" alt="洗浄後のエアコン送風ファン。羽根の汚れが落ちている" loading="lazy" decoding="async"><svg class="ic zoom" aria-hidden="true"><use href="#s-zoom"></use></svg></button>
                 <figcaption>施工後</figcaption>
               </figure>
             </div>
-            <p>取り外した送風ファンの汚れを洗浄した事例です。パーツの状態を確認しながら仕上げました。</p>
+            <h3><span class="decision">完全分解洗浄</span>ファンを外して、羽根の奥まで</h3>
+            <p>送風ファンの羽根に、ほこりが積もっていました。取り付けたままでは奥まで手が届きにくいため、ファンを取り外し、羽根の裏まで洗いました。</p><a class="textlink" href="/complete-disassembly/">完全分解の料金と作業範囲<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
           </li>
           <li class="case-card">
-            <p class="case-label">住宅設備の交換事例</p>
-            <h3>レンジフード交換</h3>
+            
             <div class="ba-grid">
               <figure class="ba-item">
-                <div class="ba-frame">
-                  <img class="pos-hood" src="./assets/case-hood-before.webp" width="900" height="1200" alt="交換前の古い壁付けレンジフード" loading="lazy" decoding="async">
-                </div>
+                <button type="button" class="ba-frame"><img class="pos-hood" src="./assets/case-hood-before.webp" width="900" height="1200" alt="交換前の古い壁付けレンジフード" loading="lazy" decoding="async"><svg class="ic zoom" aria-hidden="true"><use href="#s-zoom"></use></svg></button>
                 <figcaption>施工前</figcaption>
               </figure>
               <figure class="ba-item">
-                <div class="ba-frame">
-                  <img class="pos-hood" src="./assets/case-hood-after.webp" width="900" height="1200" alt="交換後の新しい黒色レンジフード" loading="lazy" decoding="async">
-                </div>
+                <button type="button" class="ba-frame"><img class="pos-hood" src="./assets/case-hood-after.webp" width="900" height="1200" alt="交換後の新しい黒色レンジフード" loading="lazy" decoding="async"><svg class="ic zoom" aria-hidden="true"><use href="#s-zoom"></use></svg></button>
                 <figcaption>施工後</figcaption>
               </figure>
             </div>
-            <p>古いレンジフードから新しい機器へ入れ替えた事例です。住宅設備の交換としてご相談いただけます。</p>
+            <h3><span class="decision">レンジフード交換</span>交換を選ぶのは、どんなとき？</h3>
+            <p>レンジフードは、ファンが外れるかどうかも判断のポイントです。動画の現場ではファンが固着して外せず、内部の洗浄が難しかったため、新品に交換しました。</p><a class="textlink" href="#hood-video">交換を決めた現場を動画で見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
           </li>
         </ul>
-      </div>
-    </section>
-
-<section class="bc-reels-section" id="work-reels" aria-labelledby="work-reels-title"><h2 id="work-reels-title">動画で見る、BCサービスの仕事</h2><p class="bc-reels-intro">実際の洗浄・設備交換の様子をInstagramでご確認いただけます。</p><div class="bc-reels-grid"><article class="bc-reel-card"><div class="bc-reel-media" data-reel-id="DfO5RjhocYu" data-reel-title="那覇市｜購入約2年のRIAIRエアコン完全分解">
+ <article class="nanjo" id="nanjo-inn" aria-labelledby="inn-title">
+  <div class="inn-pair">
+   <figure><img src="/reform/cases/nanjo-bath-heater/images/site-measurement.webp" width="1000" height="750" alt="暖房機を取り付ける壁の幅を測る様子" loading="lazy"><figcaption>設置前の採寸</figcaption></figure>
+   <figure><img src="/reform/cases/nanjo-bath-heater/images/heater-front.webp" width="750" height="1000" alt="浴室まわりの壁に取り付けた暖房機" loading="lazy"><figcaption>設置後</figcaption></figure>
+  </div>
+  <div><p class="decision">南城市の宿泊施設</p>
+   <h3 id="inn-title">エアコンの洗浄から、<br>暖房機のご相談へ。</h3>
+   <p>最初のご依頼は、お掃除機能付きエアコンの完全分解洗浄でした。その後、同じお客様から宿泊施設の設備についてもご相談いただき、浴室まわりに暖房機と専用コンセントを設置。立ち会いが難しいときも仕上がりが分かるよう、写真と動画でご報告しました。</p>
+   <a href="/reform/cases/nanjo-bath-heater/" class="textlink">設置の様子を写真で見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+  </div>
+ </article>
+ <dialog id="photo" aria-label="施工写真の拡大表示">
+  <form method="dialog"><button aria-label="写真を閉じる">閉じる　×</button></form>
+  <div class="viewer"><img alt=""></div><p aria-live="polite"></p>
+  <button type="button" class="switch">施工後を見る</button>
+ </dialog>
+ </div>
+</section>
+<section id="voices" class="voices space" aria-labelledby="voices-title">
+ <div class="wrap">
+  <div class="voice-heading"><div><p class="tag">Voices</p><h2 id="voices-title">お客様の声</h2></div>
+  <p>ご利用いただいた方の口コミから。</p></div>
+  <ul class="voice-picks"><li class="voice-pick">
+ <h3>浴室の照明</h3>
+ <blockquote>LINEで画像などを送り診断してもらいました。複数の提案をして頂き、メリット、デメリットなども説明してもらい納得のいく価格で工事して頂きました。</blockquote>
+ <p class="voice-by">Google マップより</p>
+<a class="textlink voice-next" href="#svc-light">照明の交換を相談する<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></li>
+<li class="voice-pick">
+ <h3>ドラム式洗濯機の洗浄</h3>
+ <blockquote>クリーニングだけでなく、設備関係にも詳しく、洗濯機の故障部分についてもご提案いただきました。乾燥機能回復しとても助かりました！</blockquote>
+ <p class="voice-by">くらしのマーケットより</p>
+<a class="textlink voice-next" href="#svc-washer">洗濯機の料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></li>
+<li class="voice-pick">
+ <h3>店舗の天井埋込エアコン</h3>
+ <blockquote cite="https://curama.jp/aircon/ceiling/SER697834815/review/cf8971e3-9a9c-4ae7-ba41-afed84f8e0e4/">最初は室外機の洗浄も追加でお願いしていましたが、室外機を外して確認するとキレイだから、今回はやらなくても大丈夫だと誠意ある対応も好感を持てました。</blockquote>
+ <p class="voice-by">くらしのマーケットより</p>
+<a class="textlink voice-next" href="#svc-firm">店舗の清掃を相談する<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></li></ul>
+  <div class="voice-open"><a href="#reviews">サービス別に読む<span>12件</span></a></div>
+ </div>
+</section>
+<section id="features" class="guide wrap space" aria-labelledby="features-title">
+ <div><p class="tag">Information</p><h2 id="features-title">初めての方へ</h2>
+ <p>南城市を拠点に、沖縄本島南部を中心に伺います。<br>作業内容と費用、担当者はご契約前にお伝えします。</p>
+ <a class="textlink" href="#services">サービス一覧を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ <nav aria-label="ご利用案内"><a class="guide-link" href="#flow">ご相談から施工まで<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="guide-link" href="#faq">よくあるご質問<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="guide-link" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="guide-link" href="#company">会社概要・対応エリア<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</section>
+</div>
+<div data-view="reviews" data-name="お客様の声">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><span aria-current="page">お客様の声</span></nav>
+<section id="reviews" class="inner wrap" aria-labelledby="reviews-title">
+ <p class="tag">Voices</p><h2 id="reviews-title">お客様の声</h2>
+ <p class="voice-intro">Google マップとくらしのマーケットに寄せられた口コミの一部です。</p>
+ <nav class="voice-tabs" aria-label="サービス別に口コミを絞り込む" hidden><a id="voices-all" href="#voices-all" data-category="all">すべて</a><a id="voices-air" href="#voices-air" data-category="air">エアコン</a><a id="voices-washer" href="#voices-washer" data-category="washer">洗濯機</a><a id="voices-lights" href="#voices-lights" data-category="lights">照明</a><a id="voices-house" href="#voices-house" data-category="house">住まいの清掃</a><a id="voices-office" href="#voices-office" data-category="office">店舗・事務所</a></nav>
+ <p class="voice-result" aria-live="polite" aria-atomic="true">すべての声（12件）</p>
+ <ul class="voice-list"><li class="voice-row" data-voice="lights">
+  <div><h3>浴室の照明</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote>お風呂場の電気が付かなくなり、困っていたところ相談して取り付け直ししてもらいました。LINEで画像などを送り診断してもらいました。複数の提案をして頂き、メリット、デメリットなども説明してもらい納得のいく価格で工事して頂きました。</blockquote><p class="voice-by">Google マップ</p><a class="textlink voice-next" href="#svc-light">照明の交換を相談する<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="air">
+  <div><h3>エアコンの分解洗浄</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote>エアコンクリーニング2台を分解洗浄して頂きました。作業はとても丁寧で小さい息子の問いかけにも快く受け答えして頂き感謝です。</blockquote><p class="voice-by">Google マップ</p><a class="textlink voice-next" href="#svc-air">洗浄方法と料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="washer">
+  <div><h3>ドラム式洗濯機の洗浄</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote cite="https://curama.jp/washer/front-loading/SER587245087/review/e4d1a7c7-da97-449e-b569-c41310beca61/">メッセージやりとりはレスポンスよくご対応いただき予約もスムーズに進みました。クリーニングだけでなく、設備関係にも詳しく、洗濯機の故障部分についてもご提案いただきました。乾燥機能回復しとても助かりました！</blockquote><p class="voice-by"><a href="https://curama.jp/washer/front-loading/SER587245087/review/e4d1a7c7-da97-449e-b569-c41310beca61/" target="_blank" rel="noopener noreferrer" aria-label="ドラム式洗濯機の洗浄の口コミをくらしのマーケットで読む（新しいタブ）">くらしのマーケット<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="11" height="11"/><path d="M4 7H2v11h11v-2"/></svg></a> <span>2026年9月24日</span></p><a class="textlink voice-next" href="#svc-washer">洗濯機の料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="office">
+  <div><h3>店舗の天井埋込エアコン</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote cite="https://curama.jp/aircon/ceiling/SER697834815/review/cf8971e3-9a9c-4ae7-ba41-afed84f8e0e4/">最初は室外機の洗浄も追加でお願いしていましたが、室外機を外して確認するとキレイだから、今回はやらなくても大丈夫だと誠意ある対応も好感を持てました。</blockquote><p class="voice-by"><a href="https://curama.jp/aircon/ceiling/SER697834815/review/cf8971e3-9a9c-4ae7-ba41-afed84f8e0e4/" target="_blank" rel="noopener noreferrer" aria-label="店舗の天井埋込エアコンの口コミをくらしのマーケットで読む（新しいタブ）">くらしのマーケット<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="11" height="11"/><path d="M4 7H2v11h11v-2"/></svg></a> <span>2024年6月3日</span></p><a class="textlink voice-next" href="#svc-firm">店舗の清掃を相談する<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="house">
+  <div><h3>床のワックスがけ</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote cite="https://curama.jp/floor-cleaning/SER413529828/review/75f1876c-7ca5-48cf-bd44-1dccd647518c/">粘着マットで剥がれてしまったワックスを剥がしてもらい、ワックスをかけていただきました！</blockquote><p class="voice-by"><a href="https://curama.jp/floor-cleaning/SER413529828/review/75f1876c-7ca5-48cf-bd44-1dccd647518c/" target="_blank" rel="noopener noreferrer" aria-label="床のワックスがけの口コミをくらしのマーケットで読む（新しいタブ）">くらしのマーケット<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="11" height="11"/><path d="M4 7H2v11h11v-2"/></svg></a> <span>2025年8月10日</span></p><a class="textlink voice-next" href="#svc-clean">清掃の料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="air">
+  <div><h3>エアコンクリーニング</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote>後ろ側まで綺麗に洗ってもらえて、ビフォーアフターの画像を見せてもらい、色々とアドバイスが聞けて、こちらに頼んで改めて良かったです。</blockquote><p class="voice-by">Google マップ</p><a class="textlink voice-next" href="#svc-air">洗浄方法と料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="house">
+  <div><h3>水まわりの清掃</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote cite="https://curama.jp/water-cleaning/5set/SER981431681/review/9c7bdd0a-0363-4424-abc6-2a2a95100b4f/">時間どおりの開始、終了でした。ずっと気になっていた水回りがきれいになってうれしいです。</blockquote><p class="voice-by"><a href="https://curama.jp/water-cleaning/5set/SER981431681/review/9c7bdd0a-0363-4424-abc6-2a2a95100b4f/" target="_blank" rel="noopener noreferrer" aria-label="水まわりの清掃の口コミをくらしのマーケットで読む（新しいタブ）">くらしのマーケット<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="11" height="11"/><path d="M4 7H2v11h11v-2"/></svg></a> <span>2021年6月7日</span></p><a class="textlink voice-next" href="#svc-clean">清掃の料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="washer">
+  <div><h3>縦型洗濯機の洗浄</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote cite="https://curama.jp/washer/top-loading/SER995136331/review/0a0f429a-1fca-403a-99b1-46c7fece4edf/">洗濯機の掃除をお願いしました！仕事も早く説明も丁寧でした。</blockquote><p class="voice-by"><a href="https://curama.jp/washer/top-loading/SER995136331/review/0a0f429a-1fca-403a-99b1-46c7fece4edf/" target="_blank" rel="noopener noreferrer" aria-label="縦型洗濯機の洗浄の口コミをくらしのマーケットで読む（新しいタブ）">くらしのマーケット<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="11" height="11"/><path d="M4 7H2v11h11v-2"/></svg></a> <span>2023年5月29日</span></p><a class="textlink voice-next" href="#svc-washer">洗濯機の料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="air">
+  <div><h3>エアコン3台の洗浄</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote>エアコン3台のクリーニングをお願いしました。対応が親切で、作業もスムーズでした。丁寧な説明で内部の汚れも見せていただき、1台は完全分解に変更し清掃していただきました。</blockquote><p class="voice-by">Google マップ</p><a class="textlink voice-next" href="#svc-air">洗浄方法と料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="office">
+  <div><h3>事務所の床清掃</h3><span role="img" aria-label="5点満点中4点" class="voice-stars"><span aria-hidden="true">★★★★☆</span></span></div>
+  <div><blockquote cite="https://curama.jp/floor-cleaning/SER413529828/review/48cf7cb4-d1eb-4083-a0a8-f8d54071447c/">数年気になっていた事務所フローリングの黒い汚れをポリッシャーで綺麗にして頂きました。</blockquote><p class="voice-by"><a href="https://curama.jp/floor-cleaning/SER413529828/review/48cf7cb4-d1eb-4083-a0a8-f8d54071447c/" target="_blank" rel="noopener noreferrer" aria-label="事務所の床清掃の口コミをくらしのマーケットで読む（新しいタブ）">くらしのマーケット<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="11" height="11"/><path d="M4 7H2v11h11v-2"/></svg></a> <span>2023年12月20日</span></p><a class="textlink voice-next" href="#svc-firm">店舗の清掃を相談する<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="house">
+  <div><h3>ベランダの清掃</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote cite="https://curama.jp/veranda-cleaning/SER584621921/review/a2fac6b9-1975-4ae0-bbda-8f431d699d64/">1年以上、ベランダの清掃をしていなくて窓も綺麗になり、丁寧に説明もして頂きありがとうございました。</blockquote><p class="voice-by"><a href="https://curama.jp/veranda-cleaning/SER584621921/review/a2fac6b9-1975-4ae0-bbda-8f431d699d64/" target="_blank" rel="noopener noreferrer" aria-label="ベランダの清掃の口コミをくらしのマーケットで読む（新しいタブ）">くらしのマーケット<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="11" height="11"/><path d="M4 7H2v11h11v-2"/></svg></a> <span>2026年7月29日</span></p><a class="textlink voice-next" href="#svc-clean">清掃の料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li>
+<li class="voice-row" data-voice="air">
+  <div><h3>お掃除機能付きエアコンの完全分解</h3><span role="img" aria-label="5点満点中5点" class="voice-stars"><span aria-hidden="true">★★★★★</span></span></div>
+  <div><blockquote cite="https://curama.jp/aircon/wall/SER174659484/review/18ba5107-e1a3-4369-a353-af7fb7c5586e/">お掃除機能付きエアコン２台の完全分解をお願いしました。清掃前はかなり汚れていたのが、とてもキレイに仕上げて頂きました。</blockquote><p class="voice-by"><a href="https://curama.jp/aircon/wall/SER174659484/review/18ba5107-e1a3-4369-a353-af7fb7c5586e/" target="_blank" rel="noopener noreferrer" aria-label="お掃除機能付きエアコンの完全分解の口コミをくらしのマーケットで読む（新しいタブ）">くらしのマーケット<svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="7" y="2" width="11" height="11"/><path d="M4 7H2v11h11v-2"/></svg></a> <span>2025年7月16日</span></p><a class="textlink voice-next" href="#svc-air">洗浄方法と料金を見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ </li></ul>
+ <p class="voice-note">星の数はそれぞれの投稿の評価です。仕上がりや効果は機器の状態や使用環境によって異なります。</p>
+ <div class="voice-end"><a class="textlink" href="#voices">ホームのお客様の声に戻る</a><a class="textlink" href="#services">サービス一覧を見る</a></div>
+</section>
+</div>
+<div data-view="services" data-name="サービス一覧">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><span aria-current="page">サービス一覧</span></nav>
+<section id="services" class="wrap inner" aria-labelledby="services-title">
+<div class="heading"><div><p class="tag">Services</p><h2 id="services-title">サービス一覧</h2></div><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+<nav class="directory" aria-label="サービスの分野"><a href="#svc-air"><svg class="ic air" aria-hidden="true"><use href="#s-air"></use></svg><span><b>エアコン・空調</b><small>洗浄・完全分解・修理・取付</small></span><svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+<a href="#svc-washer"><svg class="ic washer" aria-hidden="true"><use href="#s-washer"></use></svg><span><b>洗濯機クリーニング</b><small>縦型の料金・乾燥の不調</small></span><svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+<a href="#svc-clean"><svg class="ic clean" aria-hidden="true"><use href="#s-clean"></use></svg><span><b>ハウスクリーニング</b><small>キッチン・浴室・床・ベランダ</small></span><svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+<a href="#svc-goods"><svg class="ic goods" aria-hidden="true"><use href="#s-goods"></use></svg><span><b>新品家電の販売・設置</b><small>冷蔵庫・テレビ・エアコン</small></span><svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+<a href="#svc-light"><svg class="ic light" aria-hidden="true"><use href="#s-light"></use></svg><span><b>照明の販売・交換</b><small>照明がつかない・LEDに交換</small></span><svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+<a href="#svc-home"><svg class="ic home" aria-hidden="true"><use href="#s-home"></use></svg><span><b>住宅設備・リフォーム</b><small>レンジフード・トイレ・水まわり</small></span><svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+<a href="#svc-firm"><svg class="ic firm" aria-hidden="true"><use href="#s-firm"></use></svg><span><b>法人・店舗の清掃</b><small>業務用エアコン・床・厨房機器</small></span><svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+<a href="#svc-move"><svg class="ic move" aria-hidden="true"><use href="#s-move"></use></svg><span><b>引越し・新生活</b><small>退去清掃・エアコン移設・家電</small></span><svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</section></div>
+<div data-view="svc-air" data-name="エアコン・空調">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#services">サービス一覧</a><span aria-current="page">エアコン・空調</span></nav>
+<section id="svc-air" class="service wrap inner" aria-labelledby="svc-air-title">
+ <div class="service-copy"><p class="tag">Service</p><h2 id="svc-air-title">エアコン・空調</h2>
+ <p>においが気になるときは、送風ファンの汚れを確認します。冷えない、エラーが出るといった場合は、点検や修理が必要かを先に見極めます。</p>
+ <div class="rates"><p>沖縄南部7市町・家庭用1台（税込）</p><dl><div><dt>通常機の分解洗浄</dt><dd>8,000円</dd></div><div><dt>通常機の完全分解</dt><dd>14,000円</dd></div><div><dt>お掃除機能付きの分解洗浄</dt><dd>15,000円</dd></div><div><dt>お掃除機能付きの完全分解</dt><dd>23,000円〜</dd></div></dl><p class="terms">南部キャンペーンの料金を含みます。機種・地域により異なり、本体の取り外し・再取付は別料金です。型番と設置状況から事前に確認します。</p></div>
+ <div class="destinations"><a class="textlink" href="/cursor-test/">家庭用の洗浄料金と作業内容<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/complete-disassembly/">ファンまで外す完全分解洗浄<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/aircon/">症状から洗浄・修理を相談する<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/mi-bcs/aircon-replacement/">新品への買い替え・取付<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><div class="voice-ref"><a href="#voices-air">エアコン洗浄のお客様の声</a></div></div></div>
+ <div class="svc-side"><figure><img src="/representative/assets/img/room-ac-work.webp" width="565" height="492" alt="室内で壁掛けエアコンを分解する様子" loading="lazy" decoding="async"></figure><aside><h3>ご相談のときに</h3><p>型番ラベルと、左右の壁や天井まで写した写真をお送りください。エラー表示があれば、その写真も役立ちます。</p><a class="action line" data-cta-location="service-air" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談する</a></aside></div>
+</section>
+<nav class="related wrap" aria-label="関連するご案内"><a class="textlink" href="#services">ほかのサービス<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="svc-washer" data-name="洗濯機クリーニング">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#services">サービス一覧</a><span aria-current="page">洗濯機クリーニング</span></nav>
+<section id="svc-washer" class="service wrap inner" aria-labelledby="svc-washer-title">
+ <div class="service-copy"><p class="tag">Service</p><h2 id="svc-washer-title">洗濯機クリーニング</h2>
+ <p>縦型は洗濯容量、ドラム式は型番で料金が変わります。</p>
+ <div class="rates"><p>キャンペーン料金（税込）</p><dl><div><dt>縦型　7kg以下</dt><dd>13,000円</dd></div><div><dt>縦型　8〜9kg</dt><dd>15,000円</dd></div><div><dt>縦型　10kg以上</dt><dd>17,000円</dd></div><div><dt>ドラム式　標準機種</dt><dd>25,000円</dd></div><div><dt>ドラム式　高難易度機種</dt><dd>30,000円</dd></div></dl><p class="terms">ドラム式は槽を外さずに洗浄する料金です。槽の脱着は対応機種のみで、標準機種は＋8,000円、高難易度機種は＋5,000円。背面ボルト式は脱着できません。適用条件はご予約前にお伝えします。</p></div>
+ <div class="destinations"><a class="textlink" href="/washing-machine-cleaning/#price">通常料金とキャンペーンの条件<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/washing-machine-cleaning/#diagnosis">症状から洗浄・点検の目安を調べる<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/washing-machine-cleaning/">洗濯機の洗浄写真と施工動画<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><div class="voice-ref"><a href="#voices-washer">洗濯機洗浄のお客様の声</a></div></div></div>
+ <div class="svc-side"><figure><img src="/washing-machine-cleaning/assets/img/process-disassembly.webp" width="649" height="477" alt="洗浄のために取り外したドラム式洗濯機の部品" loading="lazy" decoding="async"></figure><aside><h3>ご相談のときに</h3><p>メーカーと型番が分かる写真をお送りください。ドラム式の槽の脱着をご希望なら、扉を開けて中を写した写真もお願いします。</p><a class="action line" data-cta-location="service-washer" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談する</a></aside></div>
+</section>
+<nav class="related wrap" aria-label="関連するご案内"><a class="textlink" href="#services">ほかのサービス<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="svc-clean" data-name="ハウスクリーニング">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#services">サービス一覧</a><span aria-current="page">ハウスクリーニング</span></nav>
+<section id="svc-clean" class="service wrap inner" aria-labelledby="svc-clean-title">
+ <div class="service-copy"><p class="tag">Service</p><h2 id="svc-clean-title">ハウスクリーニング</h2>
+ <p>キッチンの油汚れ、浴室の水あか、床のくすみ。気になる場所を一つからでも、まとめてでもご相談いただけます。</p>
+ <div class="rates"><p>ご家庭の清掃例（税込）</p><dl><div><dt>水まわり5点</dt><dd>39,800〜49,800円</dd></div><div><dt>床洗浄・ワックス2回</dt><dd>550円／㎡</dd></div></dl><p class="terms">5点はキッチン、レンジフード、浴室、トイレ、洗面台。標準サイズ・標準範囲の目安です。床は最低16,500円で、剥離や家具移動は別途お見積りします。</p></div>
+ <div class="destinations"><a class="textlink" href="/house-cleaning/#price">場所ごとの清掃料金<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/house-cleaning/">水まわり・床の施工例<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#svc-washer">洗濯機の分解洗浄<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><div class="voice-ref"><a href="#voices-house">住まいの清掃のお客様の声</a></div></div></div>
+ <div class="svc-side"><figure><img src="/assets/svc-house-clean.webp" width="800" height="1067" alt="ワックス施工を終えた床" loading="lazy" decoding="async"></figure><aside><h3>ご相談のときに</h3><p>気になる箇所の近くからの写真と、全体の広さが分かる写真をお送りください。</p><a class="action line" data-cta-location="service-clean" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談する</a></aside></div>
+</section>
+<nav class="related wrap" aria-label="関連するご案内"><a class="textlink" href="#services">ほかのサービス<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="svc-goods" data-name="新品家電の販売・設置">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#services">サービス一覧</a><span aria-current="page">新品家電の販売・設置</span></nav>
+<section id="svc-goods" class="service wrap inner" aria-labelledby="svc-goods-title">
+ <div class="service-copy"><p class="tag">Service</p><h2 id="svc-goods-title">新品家電の販売・設置</h2>
+ <p>設置場所に収まるか、玄関や階段を通るか。今お使いの家電とご希望を伺い、機種選びから配送・設置の手配までお手伝いします。</p>
+ <div class="rates"><p>新品エアコンの一例（税込）</p><dl><div><dt>6畳用・標準取付込み</dt><dd>88,800円〜</dd></div></dl><p class="terms">既存機の取り外し・リサイクルや追加工事は別途費用がかかります。その他の新品家電はご希望に合わせてお見積りします。</p></div>
+ <div class="destinations"><a class="textlink" href="/mi-bcs/#other-appliances">冷蔵庫・テレビなどの購入相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/mi-bcs/">新品エアコンと標準取付の料金<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/mi-bcs/#extra-fees">追加工事と別途費用の目安<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#svc-light">照明の販売・交換<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div></div>
+ <div class="svc-side"><figure><img src="/assets/svc-appliance-sales.webp" width="800" height="600" alt="家電の設置イメージ" loading="lazy" decoding="async"><figcaption>写真はイメージです</figcaption></figure><aside><h3>ご相談のときに</h3><p>買い替えたい家電の型番、設置場所、搬入経路が分かる写真をお送りください。</p><a class="action line" data-cta-location="service-goods" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談する</a></aside></div>
+</section>
+<nav class="related wrap" aria-label="関連するご案内"><a class="textlink" href="#services">ほかのサービス<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="svc-light" data-name="照明の販売・交換">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#services">サービス一覧</a><span aria-current="page">照明の販売・交換</span></nav>
+<section id="svc-light" class="service wrap inner" aria-labelledby="svc-light-title">
+ <div class="service-copy"><p class="tag">Service</p><h2 id="svc-light-title">照明の販売・交換</h2>
+ <p>浴室の照明がつかない、天井に手が届かない。今の器具や取付場所を確認して、交換方法と費用をお伝えします。</p>
+ <div class="rates"><p>LEDシーリングライトの例（税込）</p><dl><div><dt>6畳用</dt><dd>14,300円〜</dd></div><div><dt>8畳用</dt><dd>16,500円〜</dd></div><div><dt>12畳用</dt><dd>19,800円〜</dd></div></dl><p class="terms">本体・標準取付・既存器具の取り外しと処分を含みます。浴室などの専用器具は、設置場所と仕様に合わせて個別にお見積りします。</p></div>
+ <div class="destinations"><a class="textlink" href="/lighting/">照明の交換・取付事例<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/lighting/#pricing">器具別の料金と取付条件<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/mi-bcs/#lighting">照明器具の購入・LED化<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><div class="voice-ref"><a href="#voices-lights">照明のお客様の声</a></div></div></div>
+ <div class="svc-side"><figure><img src="/assets/svc-lighting.webp" width="800" height="600" alt="リビングの天井照明" loading="lazy" decoding="async"></figure><aside><h3>ご相談のときに</h3><p>器具を外さず、足元の安全な場所から照明と周囲を撮影してください。お部屋の広さや設置場所もお知らせください。</p><a class="action line" data-cta-location="service-light" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談する</a></aside></div>
+</section>
+<nav class="related wrap" aria-label="関連するご案内"><a class="textlink" href="#services">ほかのサービス<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="svc-home" data-name="住宅設備・リフォーム">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#services">サービス一覧</a><span aria-current="page">住宅設備・リフォーム</span></nav>
+<section id="svc-home" class="service wrap inner" aria-labelledby="svc-home-title">
+ <div class="service-copy"><p class="tag">Service</p><h2 id="svc-home-title">住宅設備・リフォーム</h2>
+ <p>換気扇の音が気になる、便座だけ交換したい。今の設備をどこまで残せるかを確認し、必要な範囲でお見積りします。</p>
+ <div class="rates"><p>那覇市・浦添市の標準交換例（税込）</p><dl><div><dt>TOTO トイレ交換</dt><dd>149,800円〜</dd></div><div><dt>TOTO ウォシュレット</dt><dd>54,800円</dd></div></dl><p class="terms">本体・標準工事・既存品の撤去処分を含みます。ウォシュレット交換は便器を残し、便座だけを交換します。清掃と組み合わせた場合は個別にお見積りします。</p></div><p class="perk">対象リフォームのご成約で「住まいのお助け」は30分以内なら完全無料です。食器を手の届く棚に移すなど、ご希望の作業が対象になるかはご契約前にお伝えします。<a href="/reform/#help">特典の対象作業を見る</a></p>
+ <div class="destinations"><a class="textlink" href="/reform/">キッチン・お風呂などのリフォーム<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#hood-video">レンジフードの交換動画<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#nanjo-inn">浴室まわりの暖房機設置例<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/toilet/">トイレ本体の交換プラン<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/washlet/">便座だけの交換と取付条件<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div></div>
+ <div class="svc-side"><figure><img src="/toilet/assets/img/install-tank-toilet.webp" width="1200" height="900" alt="水まわりの設備のイメージ" loading="lazy" decoding="async"><figcaption>写真はイメージです</figcaption></figure><aside><h3>ご相談のときに</h3><p>今の設備全体と、分かれば品番ラベルを撮影してください。残したい部分があれば併せてお知らせください。</p><a class="action line" data-cta-location="service-home" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談する</a></aside></div>
+</section>
+<nav class="related wrap" aria-label="関連するご案内"><a class="textlink" href="#services">ほかのサービス<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="svc-firm" data-name="法人・店舗の清掃">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#services">サービス一覧</a><span aria-current="page">法人・店舗の清掃</span></nav>
+<section id="svc-firm" class="service wrap inner" aria-labelledby="svc-firm-title">
+ <div class="service-copy"><p class="tag">Service</p><h2 id="svc-firm-title">法人・店舗の清掃</h2>
+ <p>営業時間や休業日に合わせて、清掃する場所と順番を決めます。店舗や事務所、賃貸物件の原状回復に伴う清掃もご相談ください。</p>
+ <div class="rates"><p>法人・不動産管理会社の方へ</p><dl><div><dt>定期清掃・単発清掃</dt><dd>個別見積り</dd></div></dl><p class="terms">機器の台数、床の広さ、作業時間帯を確認します。ご家庭向けキャンペーンとは料金が異なります。</p></div>
+ <div class="destinations"><a class="textlink" href="/business-cleaning/">業務用エアコン・定期清掃<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/business-cleaning/#floor">店舗・事務所の床清掃<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/business-cleaning/#condenser">業務用冷蔵庫のコンデンサー洗浄<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="/business-cleaning/column/">店舗の設備管理のコラム<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#nanjo-inn">南城市の宿泊施設での施工事例<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#svc-home">賃貸物件の設備交換<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><div class="voice-ref"><a href="#voices-office">店舗・事務所のお客様の声</a></div></div></div>
+ <div class="svc-side"><figure><img src="/business-cleaning/business-work-scene-960.webp" width="960" height="1280" alt="店舗での天井埋込型エアコン洗浄作業" loading="lazy" decoding="async"></figure><aside><h3>ご相談のときに</h3><p>市町村と建物の種類、ご希望の時間帯をお知らせください。空調は台数と型番、床は広さと写真があるとご案内がスムーズです。</p><a class="action line" data-cta-location="service-firm" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談する</a></aside></div>
+</section>
+<nav class="related wrap" aria-label="関連するご案内"><a class="textlink" href="#services">ほかのサービス<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="svc-move" data-name="引越し・新生活">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#services">サービス一覧</a><span aria-current="page">引越し・新生活</span></nav>
+<section id="svc-move" class="service wrap inner" aria-labelledby="svc-move-title">
+ <div class="service-copy"><p class="tag">Service</p><h2 id="svc-move-title">引越し・新生活</h2>
+ <p>引越し前後の清掃やエアコンの移設、新しい家電の準備を、入居日に合わせて段取りします。</p>
+ <div class="rates"><p>必要な作業を組み合わせてご案内</p><dl><div><dt>引越し前後の作業</dt><dd>個別見積り</dd></div></dl><p class="terms">運搬が必要な場合は、許可を持つ運送事業者を手配します。ご依頼の範囲と各費用を事前にご確認いただけます。</p></div>
+ <div class="destinations"><a class="textlink" href="/moving/">引越しのまとめ相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#svc-air">エアコンの相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#svc-goods">新品家電の購入・設置<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div></div>
+ <div class="svc-side"><figure><img src="/moving/assets/img/hero-moving-lg.webp" width="1536" height="2752" alt="新居での荷ほどきのイメージ" loading="lazy" decoding="async"><figcaption>写真はイメージです</figcaption></figure><aside><h3>ご相談のときに</h3><p>現在のお住まいと引越し先の市町村、退去日・入居日、ご希望の作業を分かる範囲でお知らせください。</p><a class="action line" data-cta-location="service-move" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談する</a></aside></div>
+</section>
+<nav class="related wrap" aria-label="関連するご案内"><a class="textlink" href="#services">ほかのサービス<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#prices">料金一覧<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="prices" data-name="料金案内">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><span aria-current="page">料金案内</span></nav>
+<section id="prices" class="wrap inner" aria-labelledby="prices-title">
+ <p class="tag">Prices</p><h2 id="prices-title">料金案内</h2>
+ <p>表示は税込の目安です。機種や設置状況を確認し、追加費用がかかるときも、作業前に内容と金額をお伝えします。</p>
+ <nav class="rate-jumps" aria-label="料金を分野から探す"><a href="#rates-air">エアコン</a><a href="#rates-washer">洗濯機</a><a href="#rates-clean">家の清掃</a><a href="#rates-goods">新品家電</a><a href="#rates-light">照明</a><a href="#rates-home">住宅設備</a><a href="#rates-firm">法人・店舗</a><a href="#rates-move">引越し</a></nav>
+ <div class="catalog"><section class="catalog-group" id="rates-air"><h3><svg class="ic air" aria-hidden="true"><use href="#s-air"></use></svg>エアコン・空調</h3><div class="rates"><p>沖縄南部7市町・家庭用1台（税込）</p><dl><div><dt>通常機の分解洗浄</dt><dd>8,000円</dd></div><div><dt>通常機の完全分解</dt><dd>14,000円</dd></div><div><dt>お掃除機能付きの分解洗浄</dt><dd>15,000円</dd></div><div><dt>お掃除機能付きの完全分解</dt><dd>23,000円〜</dd></div></dl><p class="terms">南部キャンペーンの料金を含みます。機種・地域により異なり、本体の取り外し・再取付は別料金です。型番と設置状況から事前に確認します。</p></div><a class="textlink" href="#svc-air">このサービスの詳細・相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></section><section class="catalog-group" id="rates-washer"><h3><svg class="ic washer" aria-hidden="true"><use href="#s-washer"></use></svg>洗濯機クリーニング</h3><div class="rates"><p>キャンペーン料金（税込）</p><dl><div><dt>縦型　7kg以下</dt><dd>13,000円</dd></div><div><dt>縦型　8〜9kg</dt><dd>15,000円</dd></div><div><dt>縦型　10kg以上</dt><dd>17,000円</dd></div><div><dt>ドラム式　標準機種</dt><dd>25,000円</dd></div><div><dt>ドラム式　高難易度機種</dt><dd>30,000円</dd></div></dl><p class="terms">ドラム式は槽を外さずに洗浄する料金です。槽の脱着は対応機種のみで、標準機種は＋8,000円、高難易度機種は＋5,000円。背面ボルト式は脱着できません。適用条件はご予約前にお伝えします。</p></div><a class="textlink" href="#svc-washer">このサービスの詳細・相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></section><section class="catalog-group" id="rates-clean"><h3><svg class="ic clean" aria-hidden="true"><use href="#s-clean"></use></svg>ハウスクリーニング</h3><div class="rates"><p>ご家庭の清掃例（税込）</p><dl><div><dt>水まわり5点</dt><dd>39,800〜49,800円</dd></div><div><dt>床洗浄・ワックス2回</dt><dd>550円／㎡</dd></div></dl><p class="terms">5点はキッチン、レンジフード、浴室、トイレ、洗面台。標準サイズ・標準範囲の目安です。床は最低16,500円で、剥離や家具移動は別途お見積りします。</p></div><a class="textlink" href="#svc-clean">このサービスの詳細・相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></section><section class="catalog-group" id="rates-goods"><h3><svg class="ic goods" aria-hidden="true"><use href="#s-goods"></use></svg>新品家電の販売・設置</h3><div class="rates"><p>新品エアコンの一例（税込）</p><dl><div><dt>6畳用・標準取付込み</dt><dd>88,800円〜</dd></div></dl><p class="terms">既存機の取り外し・リサイクルや追加工事は別途費用がかかります。その他の新品家電はご希望に合わせてお見積りします。</p></div><a class="textlink" href="#svc-goods">このサービスの詳細・相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></section><section class="catalog-group" id="rates-light"><h3><svg class="ic light" aria-hidden="true"><use href="#s-light"></use></svg>照明の販売・交換</h3><div class="rates"><p>LEDシーリングライトの例（税込）</p><dl><div><dt>6畳用</dt><dd>14,300円〜</dd></div><div><dt>8畳用</dt><dd>16,500円〜</dd></div><div><dt>12畳用</dt><dd>19,800円〜</dd></div></dl><p class="terms">本体・標準取付・既存器具の取り外しと処分を含みます。浴室などの専用器具は、設置場所と仕様に合わせて個別にお見積りします。</p></div><a class="textlink" href="#svc-light">このサービスの詳細・相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></section><section class="catalog-group" id="rates-home"><h3><svg class="ic home" aria-hidden="true"><use href="#s-home"></use></svg>住宅設備・リフォーム</h3><div class="rates"><p>那覇市・浦添市の標準交換例（税込）</p><dl><div><dt>TOTO トイレ交換</dt><dd>149,800円〜</dd></div><div><dt>TOTO ウォシュレット</dt><dd>54,800円</dd></div></dl><p class="terms">本体・標準工事・既存品の撤去処分を含みます。ウォシュレット交換は便器を残し、便座だけを交換します。清掃と組み合わせた場合は個別にお見積りします。</p></div><a class="textlink" href="#svc-home">このサービスの詳細・相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></section><section class="catalog-group" id="rates-firm"><h3><svg class="ic firm" aria-hidden="true"><use href="#s-firm"></use></svg>法人・店舗の清掃</h3><div class="rates"><p>法人・不動産管理会社の方へ</p><dl><div><dt>定期清掃・単発清掃</dt><dd>個別見積り</dd></div></dl><p class="terms">機器の台数、床の広さ、作業時間帯を確認します。ご家庭向けキャンペーンとは料金が異なります。</p></div><a class="textlink" href="#svc-firm">このサービスの詳細・相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></section><section class="catalog-group" id="rates-move"><h3><svg class="ic move" aria-hidden="true"><use href="#s-move"></use></svg>引越し・新生活</h3><div class="rates"><p>必要な作業を組み合わせてご案内</p><dl><div><dt>引越し前後の作業</dt><dd>個別見積り</dd></div></dl><p class="terms">運搬が必要な場合は、許可を持つ運送事業者を手配します。ご依頼の範囲と各費用を事前にご確認いただけます。</p></div><a class="textlink" href="#svc-move">このサービスの詳細・相談<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></section></div>
+ <nav class="rate-foot" aria-label="料金に関するご案内"><a class="textlink" href="#prices">料金一覧の先頭へ<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#flow">ご相談から施工まで<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a class="textlink" href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</section></div>
+<div data-view="movies" data-name="施工動画">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#cases">施工事例</a><span aria-current="page">施工動画</span></nav>
+<div class="wrap inner"><p class="tag">Movies</p><section class="bc-reels-section" id="work-reels" aria-labelledby="work-reels-title"><h2 id="work-reels-title">動画で見る施工事例</h2><p class="bc-reels-intro">実際の洗浄・設備交換の様子をInstagramでご確認いただけます。</p><div class="bc-reels-grid"><article class="bc-reel-card"><div class="bc-reel-media" data-reel-id="DfO5RjhocYu" data-reel-title="那覇市｜購入約2年のRIAIRエアコン完全分解">
   <a class="bc-reel-preview" href="https://www.instagram.com/reel/DfO5RjhocYu/" target="_blank" rel="noopener noreferrer" aria-label="那覇市｜購入約2年のRIAIRエアコン完全分解をInstagramで見る（新しいタブ）"><img src="/assets/work-reels/DfO5RjhocYu.jpg" width="338" height="601" alt="那覇市｜購入約2年のRIAIRエアコン完全分解の動画プレビュー" loading="lazy" decoding="async"><span class="bc-reel-play" aria-hidden="true">&#9654;</span></a>
   <div class="bc-reel-actions"><a href="https://www.instagram.com/reel/DfO5RjhocYu/" target="_blank" rel="noopener noreferrer">Instagramで動画を見る</a><button type="button" data-reel-open hidden aria-expanded="false">ページ内で見る</button></div>
   <div class="bc-reel-inline" hidden><p>埋め込み表示が利用できない場合は、上のInstagramリンクからご覧ください。</p></div>
 </div><div><h3>那覇市｜購入約2年のRIAIRエアコン完全分解</h3><p>購入から約2年のエアコンを分解し、送風ファン・ドレンパンの汚れを確認した施工例です。汚れ方は使用環境によって異なります。</p></div></article>
-<article class="bc-reel-card"><div class="bc-reel-media" data-reel-id="DReZcGyEcBL" data-reel-title="レンジフードの新品交換">
+<article id="hood-video" class="bc-reel-card"><div class="bc-reel-media" data-reel-id="DReZcGyEcBL" data-reel-title="レンジフードの新品交換">
   <a class="bc-reel-preview" href="https://www.instagram.com/reel/DReZcGyEcBL/" target="_blank" rel="noopener noreferrer" aria-label="レンジフードの新品交換をInstagramで見る（新しいタブ）"><img src="/assets/work-reels/DReZcGyEcBL.jpg" width="338" height="601" alt="レンジフードの新品交換の動画プレビュー" loading="lazy" decoding="async"><span class="bc-reel-play" aria-hidden="true">&#9654;</span></a>
   <div class="bc-reel-actions"><a href="https://www.instagram.com/reel/DReZcGyEcBL/" target="_blank" rel="noopener noreferrer">Instagramで動画を見る</a><button type="button" data-reel-open hidden aria-expanded="false">ページ内で見る</button></div>
   <div class="bc-reel-inline" hidden><p>埋め込み表示が利用できない場合は、上のInstagramリンクからご覧ください。</p></div>
-</div><div><h3>レンジフードの新品交換</h3><p>ファンが固着して取り外せない状態のレンジフードを新品へ交換した実例です。洗浄で対応できるか、交換が必要かは状態に応じて判断します。</p></div></article></div></section>
-    <section class="section" id="features" aria-labelledby="features-title">
-      <div class="container">
-        <h2 id="features-title">洗って使えるなら、無理に買い替えを勧めません。</h2>
-        <ul class="feature-grid">
-          <li class="feature-card">
-            <h3>状態を確認してから、必要な方法をご提案</h3>
-            <p>清掃業界17年の経験と、第二種電気工事士の資格を持つ代表が相談を受けます。写真や現場の条件を確認してからご案内します。</p>
-          </li>
-          <li class="feature-card">
-            <h3>買った後も、洗った後も、同じ窓口へ</h3>
-            <p>エアコンは洗浄で十分か、修理や買い替えが必要か。照明はどの器具が合うか。サービスをまたぐ相談も、別々の窓口を探す必要はありません。</p>
-          </li>
-          <li class="feature-card">
-            <h3>内容に応じて専門業者と連携</h3>
-            <p>200V機器や専用回路の増設など、自社の範囲を超える電気工事は、現地確認のうえ協力会社と連携して対応します。</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section-alt" id="flow" aria-labelledby="flow-title">
-      <div class="container">
-        <h2 id="flow-title">ご相談の流れ</h2>
-        <p class="section-lead">内容によって進み方は異なります。まずは状況をお知らせください。</p>
-        <ol class="flow-list">
-          <li>
-            <span class="flow-num" aria-hidden="true">01</span>
-            <div class="flow-body">
-              <h3>LINEまたはお電話でご相談</h3>
-              <p>写真をLINEで送っていただければ、内容を確認しやすくなります。お電話でのご相談も受け付けています。</p>
-            </div>
-          </li>
-          <li>
-            <span class="flow-num" aria-hidden="true">02</span>
-            <div class="flow-body">
-              <h3>内容を確認してご案内</h3>
-              <p>清掃で進めるのか、買い替えや設置の手配なのか、専門業者へ相談した方がよいかを含めてご案内します。</p>
-            </div>
-          </li>
-          <li>
-            <span class="flow-num" aria-hidden="true">03</span>
-            <div class="flow-body">
-              <h3>日程調整・必要に応じて現地確認</h3>
-              <p>ご都合に合わせて日程を調整します。内容によっては、現地確認をご案内する場合もあります。</p>
-            </div>
-          </li>
-          <li>
-            <span class="flow-num" aria-hidden="true">04</span>
-            <div class="flow-body">
-              <h3>作業・設置・手配などを進行</h3>
-              <p>自社で対応できる作業、商品の設置手配、協力会社との連携など、内容に合った形で進めます。</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="section" id="area" aria-labelledby="area-title">
-      <div class="container">
-        <h2 id="area-title">対応エリア</h2>
-        <p class="section-lead">南城市を拠点に、沖縄南部を中心にご相談を受けています。</p>
-        <ul class="area-badges">
-          <li><span class="area-hub">拠点</span>南城市</li>
-          <li>八重瀬町</li>
-          <li>豊見城市</li>
-          <li>糸満市</li>
-          <li>那覇市</li>
-          <li>南風原町</li>
-          <li>与那原町</li>
-        </ul>
-        <p class="area-note">上記以外のエリアも、内容によってはご相談ください。</p>
-      </div>
-    </section>
-
-    <!-- BCQ:DETAIL:BEGIN -->
-<section class="bcq-detail" aria-label="施工品質・返金保証"><div class="bcq-inner"><p class="bcq-kicker"><svg class="bcq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-11V5l-8-3-8 3v6c0 7.5 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>施工品質・返金保証</span></p><h2 class="bcq-heading">自分たちの仕事に、最後まで責任を持ちます。</h2><p class="bcq-body">当社が契約上責任を負う清掃などの対象施工に適用します。商品販売・設備工事・協力会社工事は契約主体・作業内容・保証条件に応じて事前にご案内します。</p><p class="bcq-body">施工完了日から14日以内にLINEまたは電話でお申し出ください。契約範囲内の当社の施工不備は無料で再施工・手直しします。再施工でも改善できない場合、または改善が不可能な場合は、不備のある施工項目の実支払額を基準に返金します。複数台・複数箇所は原則として該当する台数・箇所のみ対象です。</p><p class="bcq-small">商品本体代や他社と直接契約した工事に一律の返金保証を適用するものではありません。 経年劣化・施工範囲外などは対象外です。本制度は法令上のお客様の権利を制限しません。</p><p class="bcq-insurance"><strong>万一の事故にも備えています。</strong> 損害賠償責任保険加入（補償限度額1億円）。保険による補償は契約条件・事故状況によります。施工品質・返金保証とは別制度です。</p><p class="bcq-detail-link"><a class="bcq-link" href="/quality-guarantee/#contract">返金保証の適用条件について</a></p></div></section>
-<!-- BCQ:DETAIL:END -->
-<section class="section section-alt" id="faq" aria-labelledby="faq-title">
-      <div class="container">
-        <h2 id="faq-title">よくあるご質問</h2>
+</div><div><h3>レンジフードの新品交換</h3><p>ファンが固着して取り外せない状態のレンジフードを新品へ交換した実例です。洗浄で対応できるか、交換が必要かは状態に応じて判断します。</p></div></article></div></section><a class="textlink" href="#cases">施工事例に戻る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+</div>
+<div data-view="flow" data-name="ご相談から施工まで">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#features">初めての方へ</a><span aria-current="page">ご相談から施工まで</span></nav>
+<section id="flow" class="inner wrap" aria-labelledby="flow-title">
+ <p class="tag">How it works</p><h2 id="flow-title">ご相談から施工まで</h2>
+ <ol class="steps">
+ <li><h3>LINEまたはお電話で</h3><p>市町村とお困りの内容をお伝えください。写真は、無理なく撮れる範囲で大丈夫です。</p></li>
+ <li><h3>作業内容の確認</h3><p>写真やお話をもとに、現地確認が必要か、どんな方法が合いそうかをお伝えします。</p></li>
+ <li><h3>費用と日程のご相談</h3><p>作業内容、費用、担当者をお伝えし、ご納得いただいてから日程を調整します。</p></li>
+ <li><h3>施工と仕上がりの確認</h3><p>作業後は仕上がりをご確認ください。気になる点はBCサービスへご連絡ください。</p></li>
+ </ol>
+ <!-- BCQ:HERO:BEGIN -->
+<div class="bcq-brief"><svg class="bcq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-11V5l-8-3-8 3v6c0 7.5 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><div class="bcq-brief-copy"><strong class="bcq-title">対象施工の品質・返金保証</strong><span class="bcq-summary">BCサービスが契約上責任を負う対象施工の不備は無料で手直し。改善できない場合は該当施工料金を返金します。</span><span class="bcq-note">施工完了日から14日以内のご連絡が対象。経年劣化・契約範囲外などは対象外です。 <a class="bcq-link" href="/quality-guarantee/#contract">返金保証の適用条件について</a></span></div></div>
+<!-- BCQ:HERO:END -->
+<a class="textlink" href="#quality">保証と保険の違いを見る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a>
+</section>
+<nav aria-label="関連するご案内" class="related wrap"><a href="#faq">よくあるご質問<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a href="#company">会社概要・対応エリア<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="faq" data-name="よくあるご質問">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#features">初めての方へ</a><span aria-current="page">よくあるご質問</span></nav>
+<section class="inner" id="faq" aria-labelledby="faq-title">
+      <div class="wrap paired">
+        <p class="tag">FAQ</p><h2 id="faq-title">よくあるご質問</h2>
         <div class="faq-list">
           <details class="faq-item">
             <summary>相談だけでも大丈夫ですか？</summary>
@@ -655,8 +518,8 @@
             <p>できます。エアコン・清掃・家電・電気など、家のことを一つの窓口でご相談いただけます。</p>
           </details>
           <details class="faq-item">
-            <summary>協力会社が対応することもありますか？</summary>
-            <p>あります。住宅設備や専門工事など、自社の範囲を超える内容は、協力会社と連携して進めます。</p>
+            <summary>費用と作業の担当者はいつ分かりますか？</summary>
+            <p>ご契約前に作業内容と費用、担当者をお伝えします。追加費用がかかる場合も、作業の前にご説明します。</p>
           </details>
           <details class="faq-item">
             <summary>対応エリアはどこですか？</summary>
@@ -666,11 +529,25 @@
         </div>
       </div>
     </section>
-
-    <section class="section" id="company" aria-labelledby="company-title">
-      <div class="container">
-        <h2 id="company-title">会社概要</h2>
-        <table class="company-table">
+<nav aria-label="関連するご案内" class="related wrap"><a href="#flow">ご相談から施工まで<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a href="#company">会社概要・対応エリア<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="quality" data-name="施工品質・返金保証">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#features">初めての方へ</a><span aria-current="page">施工品質・返金保証</span></nav>
+<div id="quality"><!-- BCQ:DETAIL:BEGIN -->
+<section class="bcq-detail" aria-label="施工品質・返金保証"><div class="bcq-inner"><p class="bcq-kicker"><svg class="bcq-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-11V5l-8-3-8 3v6c0 7.5 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>施工品質・返金保証</span></p><h2 class="bcq-heading">施工後のご相談と保証</h2><p class="bcq-body">清掃など、BCサービスが契約上の責任を負う施工が対象です。家電の購入や設備工事では、ご契約先と作業内容に応じて、どの保証が適用されるかを事前にお伝えします。</p><p class="bcq-body">施工完了日から14日以内にLINEまたは電話でお申し出ください。契約範囲内の当社の施工不備は無料で再施工・手直しします。再施工でも改善できない場合、または改善が不可能な場合は、不備のある施工項目の実支払額を基準に返金します。複数台・複数箇所は原則として該当する台数・箇所のみ対象です。</p><p class="bcq-small">商品本体代や他社と直接契約した工事に一律の返金保証を適用するものではありません。 経年劣化・施工範囲外などは対象外です。本制度は法令上のお客様の権利を制限しません。</p><p class="bcq-insurance"><strong>万一の事故にも備えています。</strong> 損害賠償責任保険加入（補償限度額1億円）。保険による補償は契約条件・事故状況によります。施工品質・返金保証とは別制度です。</p><p class="bcq-detail-link"><a class="bcq-link" href="/quality-guarantee/#contract">返金保証の適用条件について</a></p></div></section>
+<!-- BCQ:DETAIL:END --></div>
+<nav aria-label="関連するご案内" class="related wrap"><a href="#flow">ご相談から施工まで<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a href="#faq">よくあるご質問<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a href="#company">会社概要・対応エリア<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<div data-view="company" data-name="会社概要・対応エリア">
+<nav class="crumb wrap" aria-label="パンくず"><a href="#top">ホーム</a><a href="#features">初めての方へ</a><span aria-current="page">会社概要・対応エリア</span></nav>
+<section id="company" class="inner wrap duo" aria-labelledby="company-title">
+ <div><p class="tag">Company</p><h2 id="company-title">会社概要</h2>
+  <img class="company-photo" src="/representative/assets/img/room-ac-work.webp" width="565" height="492" alt="ご家庭でのエアコン分解作業" loading="lazy" decoding="async"><div id="area"><h3 id="area-title">対応エリア</h3>
+   <p>南城市を拠点に、沖縄本島南部を中心に伺います。近隣エリアもご相談ください。</p>
+   <p>住宅設備・リフォームは宜野湾市以南が中心です。個別メニューの対象地域は各ページでご確認ください。</p>
+  </div>
+ <a class="textlink" href="/representative/">代表のご紹介<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+ <table class="company-table">
           <tbody>
             <tr>
               <th scope="row">屋号</th>
@@ -686,7 +563,7 @@
             </tr>
             <tr>
               <th scope="row">電話</th>
-              <td><a href="tel:05017241338">050-1724-1338</a></td>
+              <td><a href="tel:05017241338" data-cta-location="company">050-1724-1338</a></td>
             </tr>
             <tr>
               <th scope="row">主な事業内容</th>
@@ -702,51 +579,40 @@
             </tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="section section-cta" id="contact" aria-labelledby="contact-title">
-      <div class="container">
-        <h2 id="contact-title">暮らしの困りごとは、BCサービスへ。</h2>
-        <p class="section-lead">洗浄・修理・新品家電・住宅設備まで、相談窓口を一本化。現場経験17年の代表が必要な作業を提案し、業者を探す手間を減らします。LINEで気になる場所の写真を送ってください。</p>
-        <div class="hero-cta">
-          <a class="btn-line" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer" data-cta-location="contact">LINEで相談する</a>
-          <a class="btn-tel" href="tel:05017241338" data-cta-location="contact">電話する 050-1724-1338</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <p class="footer-name">BCサービス</p>
-        <p>沖縄県南城市大里字稲嶺2127-34<br>代表 照屋 昴</p>
-        <p>お急ぎの方：<a href="tel:05017241338">050-1724-1338</a></p>
-      </div>
-      <nav class="footer-nav" aria-label="主要サービス">
+</section>
+<nav aria-label="関連するご案内" class="related wrap"><a href="#flow">ご相談から施工まで<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a href="#faq">よくあるご質問<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a><a href="#quality">施工品質・返金保証<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></nav>
+</div>
+<section id="contact" class="space tint">
+ <div class="wrap contact-in">
+ <div><p class="tag">Contact</p><h2 id="contact-title">お問い合わせ</h2>
+ <p>お住まいの市町村と、気になることをひと言。<br>LINEでは、気になる箇所の写真も送れます。</p>
+ </div>
+ <div><div class="actions"><a class="action line" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer" data-cta-location="contact"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで写真を送って相談</a><a class="action phone" href="tel:05017241338" aria-label="電話をかける 050-1724-1338" data-cta-location="contact"><svg class="ic tel" aria-hidden="true"><use href="#s-tel"></use></svg><span>050-1724-1338</span></a></div>
+ <p class="hours">電話受付　9:00〜18:00</p>
+ </div></div>
+</section></main>
+<footer><div class="wrap">
+ <div class="foot-main"><div><a href="#top" class="wordmark">BCサービス</a>
+ <p>沖縄県南城市大里字稲嶺2127-34<br>代表　照屋 昴</p>
+ <a href="tel:05017241338" data-cta-location="footer">050-1724-1338</a></div>
+ <details class="sitemap" open><summary>サービス・関連ページ</summary><nav class="footer-nav" aria-label="主要サービス">
         <a href="/cursor-test/">エアコンクリーニング</a>
         <a href="/complete-disassembly/">完全分解洗浄</a>
         <a href="/house-cleaning/">ハウスクリーニング</a>
         <a href="/washing-machine-cleaning/">洗濯機クリーニング</a>
         <a href="/mi-bcs/">家電・エアコン販売</a>
         <a href="/mi-bcs/aircon-replacement/">新品エアコン買い替え</a>
-        <a href="/lighting/">照明・電気設備</a>
+        <a href="/lighting/">照明の交換・取付</a>
         <a href="/toilet/">トイレ交換</a>
         <a href="/washlet/">ウォシュレット交換</a>
         <a href="/reform/">住宅設備・リフォーム相談</a>
         <a href="/business-cleaning/">業務用・法人向け</a>
         <a href="/moving/">引越し・新生活相談</a>
-      </nav>
-    </div>
-    <p class="footer-copy">© BCサービス</p>
-  </footer>
-
-  <nav class="fixed-cta" aria-label="相談する">
-    <a class="fixed-cta-line" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer" data-cta-location="fixed">LINEで相談</a>
-    <a class="fixed-cta-tel" href="tel:05017241338" data-cta-location="fixed">電話する</a>
-  </nav>
-
-  <script src="./hub.js"></script>
+      <a href="/aircon/">エアコン総合相談</a><a href="/cursor-test/blog.html">お手入れのコラム</a><a href="#prices">サービス料金</a><a href="#reviews">お客様の声</a><a href="/privacy/">プライバシーポリシー</a></nav></details></div>
+ <div class="foot-end"><small>© BCサービス</small><a class="textlink" href="#top">トップへ戻る<svg class="ic arrow" aria-hidden="true"><use href="#s-arrow"></use></svg></a></div>
+</div></footer>
+<nav class="dock" aria-label="相談する"><a class="action phone" href="tel:05017241338" aria-label="電話をかける 050-1724-1338" data-cta-location="fixed"><svg class="ic tel" aria-hidden="true"><use href="#s-tel"></use></svg><span>電話する</span></a><a class="action line" href="https://lin.ee/Q1s3uqV" target="_blank" rel="noopener noreferrer" data-cta-location="fixed"><svg class="ic msg" aria-hidden="true"><use href="#s-msg"></use></svg>LINEで相談</a></nav>
+<script src="./hub.js"></script>
+<script src="./home-v4.js"></script>
 </body>
 </html>
