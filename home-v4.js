@@ -77,8 +77,20 @@
       if (a.hash && a.hash.slice(1) === active) a.setAttribute('aria-current','location');
       else a.removeAttribute('aria-current');
     });
+    // Track logical view changes separately from page_view and conversion events.
+    const trackView = current !== page && (current !== undefined || page !== home);
     current = page;
     document.title = page === home ? initialTitle : page.dataset.name + '｜BCサービス';
+    if (trackView && typeof window.gtag === 'function') {
+      try {
+        window.gtag('event', 'hub_section_view', {
+          event_category: 'navigation',
+          hub_section: page.dataset.view,
+          page_title: document.title,
+          page_location: location.href
+        });
+      } catch (_) { /* Analytics must never prevent navigation. */ }
+    }
     const subsection = id.startsWith('rates-') || id === 'hood-video' || ['area','area-title','main','contact','contact-title'].includes(id);
     if (target || focus) {
       if (filterChange && restore === null && focus) {
